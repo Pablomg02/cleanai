@@ -70,7 +70,7 @@ h1, h2, h3, h4 { margin: 0; letter-spacing: -0.02em; }
 .drop-inner { min-height: 0; overflow: hidden; opacity: 0; transition: opacity .25s var(--ease); }
 .top.open .drop-inner { opacity: 1; }
 .top.settled .drop-inner { overflow: visible; }
-.drop-inner > * { margin-left: var(--gut); margin-right: var(--gut); }
+.drop-inner > * { margin: 2px var(--gut) 14px; }
 
 .tabs { position: relative; display: inline-flex; gap: 2px; padding: 4px; background: var(--plane); border-radius: 999px; overflow-x: auto; scrollbar-width: none; max-width: calc(100% - 2 * var(--gut)); }
 .tabs::-webkit-scrollbar { display: none; }
@@ -84,10 +84,7 @@ h1, h2, h3, h4 { margin: 0; letter-spacing: -0.02em; }
 .tab-ink { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: var(--ink); transition: transform .45s var(--ease), width .45s var(--ease); }
 .tab-ink.no-anim { transition: none; }
 
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 0 16px; }
 .flabel { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.filters .flabel + .filter-group, .filters .flabel + .fampick { margin-right: 10px; }
-.filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
 .linkbtn { border: 0; background: none; color: var(--ink-2); font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
 .linkbtn:hover { color: var(--ink); }
 
@@ -543,10 +540,6 @@ body.no-drawer .foot { margin-right: var(--gut); }
 .bar-c .chip.sel { border-color: var(--ink); }
 .bar .fampick.compact { flex-wrap: nowrap; gap: 3px; min-width: 0; }
 .bar .chip { padding: 4px 9px; gap: 6px; font-size: 12.5px; }
-.bar .fam-pop { left: 50%; transform: translate(-50%, -4px); }
-.bar .fam:hover .fam-pop, .bar .fam:focus-within .fam-pop, .bar .fam.open .fam-pop { transform: translate(-50%, 0); }
-.bar .fam:first-child .fam-pop { left: 0; transform: translateY(-4px); }
-.bar .fam:first-child:hover .fam-pop, .bar .fam:first-child.open .fam-pop, .bar .fam:first-child:focus-within .fam-pop { transform: none; }
 .sum { margin-left: 0; }
 .pins {
   display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 4px 0 10px; border-radius: 999px;
@@ -565,7 +558,6 @@ body.no-drawer .foot { margin-right: var(--gut); }
   .bar-c { gap: 4px; }
   .bar-c > .fampick.compact, .bar-c > .fam.price { padding: 2px; }
   .bar .chip { padding: 4px 6px; }
-  .bar .chip .cnt { display: none; }
   .pins .pn { display: none; }
   .pins { padding: 0 3px 0 8px; }
   .brand-mark { display: none; }
@@ -633,10 +625,8 @@ body.has-pins .cmp [data-pin]:not(.pinned) { opacity: .4; }
 body.has-pins .pt.marked:not(.pinned):not(:hover) { opacity: .6; }
 body.has-pins .plabel.marked:not(.pinned) { fill-opacity: .7; }
 
-/* Los desplegables de las últimas familias se alinean a la derecha; nada se sale de la pantalla */
+/* Nada de la cabecera se sale de la pantalla */
 .top { overflow-x: clip; }
-.bar .fam:nth-last-child(-n+2) .fam-pop { left: auto; right: 0; transform: translateY(-4px); }
-.bar .fam:nth-last-child(-n+2):hover .fam-pop, .bar .fam:nth-last-child(-n+2).open .fam-pop, .bar .fam:nth-last-child(-n+2):focus-within .fam-pop { transform: none; }
 @media (max-width: 640px) { .fam:not(.open):not(:hover) .fam-pop { display: none; } }
 
 /* ================= Ajustes de gráfica (comunes) ================= */
@@ -865,12 +855,10 @@ body.color-names .mname { color: var(--cd, var(--ink)); }
 .co-btn.part .co-box { border-color: var(--ink); }
 .co-btn.part .co-box::after { content: ""; width: 6px; height: 1.8px; border-radius: 1px; background: var(--ink); }
 .co-a { display: none; }
-/* Desplegables de efforts: centrados bajo su chip; el JS los mete en pantalla si se salen */
-.bar .co .fam .fam-pop { left: 50%; right: auto; transform: translate(-50%, -4px); }
-.bar .co .fam:is(:hover, :focus-within, .open) .fam-pop { transform: translate(-50%, 0); }
 /* Con 18 familias de 6 empresas: solo iconos; los nombres de familia, en pantallas muy anchas, y por
    debajo de 1700 px la empresa va abreviada. En pantallas estrechas la tira ocupa su propia fila. */
-.bar .co .chip .cnt:empty { display: none; }
+/* Sin contador en la tira: la ensanchaba y la movía al hacer clic. El detalle está en el panel. */
+.bar .co .chip .cnt { display: none; }
 @media (max-width: 2699px) { .bar .co .chip > span:not(.cnt) { display: none; } .bar .co .chip { padding: 4px 7px; } }
 @media (max-width: 1699px) { .bar .co-n { display: none; } .bar .co-a { display: inline; } .bar .co-btn { padding: 0 6px 0 5px; gap: 4px; } }
 @media (max-width: 640px) {
@@ -1010,12 +998,69 @@ body[data-tab="suscripciones"] #priceSel { display: none; }
 @media (max-width: 980px) {
   .bar .fampick.compact { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; justify-content: flex-start; }
   .bar .fampick.compact::-webkit-scrollbar { display: none; }
-  /* Fuera de la tira que se desplaza: si no, el desplegable quedaría recortado */
-  .bar .co .fam .fam-pop { position: fixed; left: 12px; right: 12px; top: calc(var(--hdr) - 6px); transform: translateY(-4px); }
-  .bar .co .fam:is(:hover, :focus-within, .open) .fam-pop { transform: none; }
   .bar .co-a { display: inline; }
   .bar .co .chip { padding: 4px 5px; }
   .bar .co .chip svg { width: 15px; height: 15px; }
+}
+
+/* ================= Panel de modelos (al pasar el ratón por la tira) =================
+   La tira no se mueve; el panel se abre justo debajo con todo escrito. */
+.mp {
+  position: absolute; z-index: 4; left: var(--gut); right: var(--gut); top: calc(var(--hdr) - 10px); margin: 0 auto; padding-top: 14px;
+  width: fit-content; max-width: 1240px; font-size: 13.5px;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .2s var(--ease), transform .32s var(--ease), visibility 0s .2s;
+}
+.mp.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.mp-card {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 20px; box-shadow: var(--shadow-pop); padding: 18px 20px 14px;
+  max-height: calc(100dvh - var(--hdr) - 20px); overflow-y: auto; overscroll-behavior: contain;
+}
+.mp-grid { display: grid; grid-template-columns: repeat(3, auto); gap: 18px 22px; }
+.mp-co { min-width: 0; border-radius: 12px; }
+.mp-h { display: flex; align-items: center; gap: 6px; padding-bottom: 5px; margin-bottom: 5px; border-bottom: 1px solid var(--border); }
+.mp .co-btn { height: 30px; padding: 0 9px 0 8px; gap: 8px; font-size: 12px; }
+.mp .co-btn:hover, .mp-name:hover { background: rgba(11, 11, 11, .06); }
+.mp-fam { display: grid; grid-template-columns: minmax(max-content, 1fr) auto auto; align-items: center; column-gap: 4px; border-radius: 11px; padding: 3px 5px 3px 0; transition: background .15s; }
+.mp-fam:hover, .mp-fam.hl, .mp-co.hl .mp-fam { background: var(--plane); }
+.mp-name {
+  display: flex; align-items: center; gap: 9px; min-width: 0; height: 30px; padding: 0 8px; border: 0; border-radius: 9px; background: none;
+  cursor: pointer; font-weight: 600; text-align: left; white-space: nowrap; transition: background .15s, opacity .2s;
+}
+.mp-name svg { flex: none; }
+.mp-name.off { opacity: .42; }
+body.color-names .mp-name span { color: var(--cd, inherit); }
+.mp-effs { display: flex; flex-wrap: wrap; gap: 3px; }
+.mp-e {
+  border: 1px solid var(--border-2); background: var(--surface); color: var(--ink); cursor: pointer; border-radius: 8px; padding: 3px 6px;
+  font-size: 12px; font-weight: 500; line-height: 1.45; white-space: nowrap; transition: background .15s, border-color .15s, color .15s;
+}
+.mp-e:hover { border-color: var(--ink-2); }
+.mp-e.part { border-style: dashed; border-color: var(--axis); }
+.mp-e.off { background: none; border-color: transparent; color: var(--muted); text-decoration: line-through; }
+.mp-e.off:hover { border-color: var(--border-2); }
+.mp-solo { border: 0; background: none; cursor: pointer; padding: 4px 4px; border-radius: 7px; font-size: 12px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.mp-solo:hover { color: var(--ink); }
+/* «solo» aparece al señalar la fila; sin ratón se ve siempre */
+@media (hover: hover) { .mp-solo { opacity: 0; } :is(.mp-fam, .mp-h):is(:hover, :focus-within) > .mp-solo { opacity: 1; } }
+.mp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.mp-foot .mp-e { padding: 4px 10px; }
+.mp-foot .linkbtn { margin-left: auto; }
+.linkbtn:disabled { opacity: .4; cursor: default; }
+.mp button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.top.mp-on .fampick.compact { border-color: var(--border-2); background: rgba(11, 11, 11, .1); }
+@media (max-width: 1240px) { .mp-grid { grid-template-columns: repeat(2, auto); } }
+@media (max-width: 820px) {
+  .mp { width: auto; left: 10px; right: 10px; }
+  .mp-card { padding: 12px 12px 14px; border-radius: 18px; }
+  .mp-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 560px) {
+  /* Móvil: el nombre arriba y los efforts debajo, con sitio para el dedo */
+  .mp-fam:not(:has(.mp-e:only-child)) { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 8px; }
+  .mp-fam:not(:has(.mp-e:only-child)) .mp-effs { grid-column: 1 / -1; padding-left: 31px; }
+  .mp-e, .mp-foot .mp-e { padding: 5px 10px; font-size: 12.5px; }
+  .mp-effs { gap: 5px; }
 }
 
 /* ================= ¿Cuál me conviene? ================= */

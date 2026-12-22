@@ -1251,10 +1251,19 @@
       for (const f of fams) {
         const ms = famModels(f);
         const wrap = document.createElement("div");
-        wrap.className = "fam";
+        wrap.className = "fam"; wrap.dataset.f = f;
         const chip = document.createElement("button");
         chip.type = "button"; chip.className = "chip";
         chip.innerHTML = `${famIcon(f)}<span>${esc(famShort(f))}</span><span class="cnt"></span>`;
+        if (o.strip) {
+          // Tira de la cabecera: los nombres y los efforts están en el panel que se abre debajo
+          chip.setAttribute("aria-label", famLong(f)); chip.tabIndex = -1;
+          chip.onclick = () => act(() => o.onFam(f, ms));
+          chip.ondblclick = () => act(() => o.onSolo(f, ms));
+          wrap.append(chip); g.appendChild(wrap);
+          parts.push({ f, ms, chip });
+          continue;
+        }
         chip.title = (famLong(f) || f) + (o.title ? " · " + o.title : "");
         const pop = document.createElement("div");
         pop.className = "fam-pop";
@@ -1298,7 +1307,7 @@
           p.chip.classList.toggle("part", on > 0 && on < tot);
           p.chip.querySelector(".cnt").textContent = on < tot ? `${on}/${tot}` : "";
         }
-        p.pop.querySelectorAll(".eff-row").forEach((b) => {
+        if (p.pop) p.pop.querySelectorAll(".eff-row").forEach((b) => {
           const m = p.ms.find((x) => x.slug === b.dataset.s);
           b.classList.toggle("on", o.isOn(m));
           b.disabled = o.disabled ? o.disabled(m) : false;
@@ -1315,10 +1324,78 @@
     return { update };
   }
 
+  // Panel con todos los modelos: una columna por empresa, una fila por familia y un botón por effort.
+  // Usa las mismas acciones que famPicker.
+  const EFF_PILL = { ...EFF_SHORT, minimal: "mín" };
+  const triState = (b, on, tot) => {
+    b.classList.toggle("on", on === tot); b.classList.toggle("part", on > 0 && on < tot); b.classList.toggle("off", on === 0);
+    b.setAttribute("aria-pressed", on === tot ? "true" : on ? "mixed" : "false");
+  };
+  function modelPanel(host, o) {
+    host.innerHTML = "";
+    const upd = [];
+    const btn = (cls, html, label, fn) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = cls; b.innerHTML = html;
+      if (label) { b.title = label; b.setAttribute("aria-label", label); }
+      b.onclick = () => { fn(); o.changed(); };
+      return b;
+    };
+    const tri = (b, ms) => upd.push(() => triState(b, ms.filter(o.isOn).length, ms.length));
+    for (const co of COMPANIES) {
+      const fams = FAM_ORDER.filter((f) => famModels(f).some((m) => m.provider === co));
+      const cms = fams.flatMap(famModels);
+      const g = document.createElement("section");
+      g.className = "mp-co"; g.dataset.co = co;
+      const head = document.createElement("div");
+      head.className = "mp-h";
+      const cb = btn("co-btn", `<span class="co-box" aria-hidden="true"></span><span>${esc(coName(co))}</span>`, "", () => o.onCompany(co, cms));
+      tri(cb, cms);
+      head.append(cb, btn("mp-solo", "solo", `Ver solo ${coName(co)}`, () => o.onCompanySolo(co, cms)));
+      g.appendChild(head);
+      for (const f of fams) {
+        const ms = famModels(f), row = document.createElement("div");
+        row.className = "mp-fam"; row.dataset.f = f;
+        row.style.setProperty("--cd", famDark(f));
+        const nb = btn("mp-name", `${famIcon(f)}<span>${esc(famLong(f))}</span>`, "", () => o.onFam(f, ms));
+        tri(nb, ms);
+        const effs = document.createElement("div");
+        effs.className = "mp-effs";
+        for (const m of ms) {
+          const h = o.hint ? o.hint(m) : "";
+          const b = btn("mp-e", esc(EFF_PILL[m.effort] || m.effort), `${m.name} ${m.effort}${h ? " · " + h : ""}`, () => o.onModel(m));
+          tri(b, [m]);
+          effs.appendChild(b);
+        }
+        row.append(nb, btn("mp-solo", "solo", `Ver solo ${famLong(f)}`, () => o.onSolo(f, ms)), effs);
+        g.appendChild(row);
+      }
+      host.appendChild(g);
+    }
+    const update = () => upd.forEach((fn) => fn());
+    update();
+    return { update };
+  }
+
   /* ================= Cabecera plegable ================= */
   const TAB_NAMES = { inicio: "Inicio", elegir: "¿Cuál me conviene?", tareas: "Para qué", suscripciones: "Suscripciones", explorar: "Explorar", ranking: "Ranking", ponderar: "Ponderar", mapa: "Mapa", comparar: "Comparar" };
   const top = $("#top");
   let hdrClose = 0, hdrSettle = 0, hdrShut = false;
+  // Panel de modelos: se abre al pasar por la tira (con una pausa mínima, para no saltar si solo la cruzas)
+  const strip = $("#famFilter"), models = $("#models");
+  let mpOpen = 0, mpClose = 0;
+  const inModels = (t) => strip.contains(t) || models.contains(t);
+  const mpIsOpen = () => models.classList.contains("open");
+  function openModels() {
+    clearTimeout(mpOpen); clearTimeout(mpClose); mpOpen = mpClose = 0;
+    if (mpIsOpen()) return;
+    if (S.tab !== "inicio") { clearTimeout(hdrSettle); top.classList.remove("open", "settled"); }
+    models.classList.add("open"); top.classList.add("mp-on");
+  }
+  function closeModels() {
+    clearTimeout(mpOpen); clearTimeout(mpClose); mpOpen = mpClose = 0;
+    models.classList.remove("open"); top.classList.remove("mp-on");
+  }
   function openHdr() {
     clearTimeout(hdrClose);
     if (top.classList.contains("open")) return;
@@ -1328,25 +1405,55 @@
   }
   function closeHdr() {
     clearTimeout(hdrSettle); clearTimeout(hdrClose);
+    closeModels();
     top.querySelectorAll(".fam.open").forEach((w) => w.classList.remove("open"));
     if (S.tab === "inicio") return; // En Inicio el menú se queda siempre desplegado
     top.classList.remove("open", "settled");
   }
   // Altura real de la cabecera, para reservar su hueco en Inicio (donde no se pliega)
   new ResizeObserver(() => document.documentElement.style.setProperty("--top-h", top.offsetHeight + "px")).observe(top);
-  // Se despliega al pasar por la barra, salvo encima de los chips de modelos (que tienen su propio desplegable)
+  // Al pasar por la barra se despliegan las pestañas; sobre la tira de modelos, su panel. Nunca los dos a la vez.
   top.addEventListener("pointerover", (e) => {
-    if (e.pointerType !== "mouse" || hdrShut) return;
-    if (!top.classList.contains("open") && e.target.closest("#famFilter, #pins, #priceSel")) { clearTimeout(hdrClose); return; }
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(hdrClose);
+    if (inModels(e.target)) {
+      clearTimeout(mpClose); mpClose = 0;
+      if (!mpIsOpen() && !mpOpen) mpOpen = setTimeout(openModels, 110);
+      return;
+    }
+    clearTimeout(mpOpen); mpOpen = 0;
+    if (mpIsOpen()) {
+      // Un respiro al salir de la tira hacia el resto de la barra: puede ser solo un movimiento en diagonal
+      if (!mpClose) mpClose = setTimeout(() => { closeModels(); if (top.matches(":hover") && !top.querySelector("#pins:hover, #priceSel:hover")) openHdr(); }, 220);
+      return;
+    }
+    if (hdrShut || (!top.classList.contains("open") && e.target.closest("#pins, #priceSel"))) return;
     openHdr();
   });
-  top.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse") return; hdrShut = false; hdrClose = setTimeout(closeHdr, 260); });
-  $("#bar").addEventListener("click", (e) => { if (!isMouse() && !e.target.closest("#famFilter, #pins, #priceSel, #brand")) top.classList.contains("open") ? closeHdr() : openHdr(); });
-  top.addEventListener("focusin", openHdr);
+  top.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse") return; hdrShut = false; clearTimeout(mpOpen); mpOpen = 0; hdrClose = setTimeout(closeHdr, 260); });
+  $("#bar").addEventListener("click", (e) => { if (!isMouse() && !e.target.closest("#famFilter, #models, #pins, #priceSel, #brand")) top.classList.contains("open") ? closeHdr() : openHdr(); });
+  // Con el dedo, los iconos de la tira son demasiado pequeños: tocarla abre o cierra el panel y se elige ahí
+  for (const ev of ["click", "dblclick"]) strip.addEventListener(ev, (e) => {
+    if (isMouse() || (ev === "click" && e.detail === 0)) return; // detail 0: pulsado con el teclado
+    e.stopPropagation();
+    if (ev === "click") mpIsOpen() ? closeModels() : openModels();
+  }, true);
+  document.addEventListener("pointerdown", (e) => { if (mpIsOpen() && !inModels(e.target)) closeModels(); });
+  // Al señalar un icono de la tira se resalta su fila (o su empresa) en el panel
+  strip.addEventListener("pointerover", (e) => {
+    const fam = e.target.closest(".fam"), co = e.target.closest(".co-btn") && e.target.closest(".co");
+    models.querySelectorAll(".hl").forEach((x) => x.classList.remove("hl"));
+    const row = fam ? models.querySelector(`.mp-fam[data-f="${CSS.escape(fam.dataset.f)}"]`) : co ? models.querySelector(`.mp-co[data-co="${CSS.escape(co.dataset.co)}"]`) : null;
+    if (row) row.classList.add("hl");
+  });
+  strip.addEventListener("pointerleave", () => models.querySelectorAll(".hl").forEach((x) => x.classList.remove("hl")));
+  top.addEventListener("focusin", (e) => {
+    if (!inModels(e.target)) { closeModels(); openHdr(); } else if (e.target.matches(":focus-visible")) openModels();
+  });
   top.addEventListener("focusout", (e) => { if (!top.contains(e.relatedTarget) && !top.matches(":hover")) closeHdr(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      const busy = top.classList.contains("open") || document.querySelector(".drawer.open, .fam.open, .dd.open");
+      const busy = mpIsOpen() || top.classList.contains("open") || document.querySelector(".drawer.open, .fam.open, .dd.open");
       closeHdr(); document.querySelectorAll(".drawer.open, .fam.open, .dd.open").forEach((d) => d.classList.remove("open"));
       // Sin menús abiertos: Esc quita destacados y vuelve a la vista completa
       if (!busy) { clearPins(); SCATTERS.forEach((sc) => sc.resetZoom()); }
@@ -1417,10 +1524,10 @@
   addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
 
   /* ================= Filtro global de modelos ================= */
-  let filterUI = null, effUI = [];
+  let filterUI = null, panelUI = null, effUI = [];
   function filtersChanged() {
     store.set("off", [...S.off]);
-    filterUI.update(); updateEff(); updateCrumb();
+    filterUI.update(); panelUI.update(); updateEff(); updateCrumb();
     VIEWS[S.tab]();
     pinsChanged();
   }
@@ -1431,28 +1538,24 @@
     ms.forEach((m) => S.off.add(m.slug));
   }
   function initFilters() {
-    filterUI = famPicker($("#famFilter"), {
-      title: "Clic: mostrar u ocultar la familia · Doble clic: solo esta · Pasa el ratón para elegir efforts",
+    const opts = {
+      strip: true,
       isOn: (m) => !S.off.has(m.slug),
       hint: (m) => (val(m, "intelligence_index") !== null ? `índice ${fmt("intelligence_index", val(m, "intelligence_index"), true)}` : ""),
       onFam: (f, ms) => { if (ms.every((m) => !S.off.has(m.slug))) hideSet(ms); else ms.forEach((m) => S.off.delete(m.slug)); },
       onSolo: (f, ms) => { S.off = new Set(MODELS.filter((m) => m.family !== f).map((m) => m.slug)); },
       onModel: (m) => { if (S.off.has(m.slug)) S.off.delete(m.slug); else hideSet([m]); },
-      coTitle: "Clic: mostrar u ocultar todos los modelos de la empresa · Doble clic: solo esta empresa",
       onCompany: (co, ms) => { if (ms.every((m) => !S.off.has(m.slug))) hideSet(ms); else ms.forEach((m) => S.off.delete(m.slug)); },
       onCompanySolo: (co) => { S.off = new Set(MODELS.filter((m) => m.provider !== co).map((m) => m.slug)); },
-      foot: [
-        { text: "Todos", fn: (f, ms) => ms.forEach((m) => S.off.delete(m.slug)) },
-        { text: "Ninguno", fn: (f, ms) => hideSet(ms) },
-        { text: "Solo esta", fn: (f) => { S.off = new Set(MODELS.filter((m) => m.family !== f).map((m) => m.slug)); } },
-      ],
       changed: filtersChanged,
-    });
+    };
+    filterUI = famPicker($("#famFilter"), opts);
+    panelUI = modelPanel($("#modelGrid"), opts);
     const ef = $("#effFilter");
     ef.innerHTML = "";
     effUI = C.efforts.filter((e) => MODELS.some((m) => m.effort === e)).map((e) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "chip"; b.textContent = e;
+      b.type = "button"; b.className = "mp-e"; b.textContent = e;
       b.title = "Clic: mostrar u ocultar este effort en todas las familias · Doble clic: solo este";
       const ms = MODELS.filter((m) => m.effort === e);
       b.onclick = () => { if (ms.every((m) => !S.off.has(m.slug))) hideSet(ms); else ms.forEach((m) => S.off.delete(m.slug)); filtersChanged(); };
@@ -1464,10 +1567,9 @@
   }
   function updateEff() {
     for (const { b, ms } of effUI) {
-      const on = ms.filter((m) => !S.off.has(m.slug)).length;
-      b.classList.toggle("off", on === 0);
-      b.classList.toggle("part", on > 0 && on < ms.length);
+      triState(b, ms.filter((m) => !S.off.has(m.slug)).length, ms.length);
     }
+    $("#resetFilters").disabled = !S.off.size;
   }
 
   /* ================= Vista: Para qué ================= */

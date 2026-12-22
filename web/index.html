@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<!-- Cabecera: barra fina; al pasar el ratón se despliegan pestañas y filtros -->
+<!-- Cabecera: barra fina; al pasar el ratón se despliegan las pestañas o, sobre la tira de modelos, su panel -->
 <header class="top" id="top">
   <div class="bar" id="bar">
     <div class="bar-l">
@@ -21,6 +21,17 @@
     </div>
     <div class="bar-c">
       <div class="fampick compact" id="famFilter"></div>
+      <!-- Al pasar el ratón por la tira: todos los modelos con su nombre y sus efforts -->
+      <div class="mp" id="models" role="group" aria-label="Modelos visibles">
+        <div class="mp-card">
+          <div class="mp-grid" id="modelGrid"></div>
+          <div class="mp-foot">
+            <span class="flabel">Effort en todas las familias</span>
+            <div class="mp-effs" id="effFilter"></div>
+            <button type="button" class="linkbtn" id="resetFilters">Mostrar todos</button>
+          </div>
+        </div>
+      </div>
       <div id="priceSel"></div>
     </div>
     <div class="bar-r">
@@ -43,11 +54,6 @@
         <button role="tab" data-tab="mapa">Mapa</button>
         <button role="tab" data-tab="comparar">Comparar</button>
       </nav>
-      <div class="filters">
-        <span class="flabel">Effort en todas las familias</span>
-        <div class="filter-group" id="effFilter"></div>
-        <button class="linkbtn" id="resetFilters">Todos</button>
-      </div>
     </div>
   </div>
 </header>

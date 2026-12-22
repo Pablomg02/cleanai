@@ -34,6 +34,7 @@
       <nav class="tabs" id="tabs" role="tablist">
         <span class="tab-ink" id="tabInk"></span>
         <button role="tab" data-tab="inicio">Inicio</button>
+        <button role="tab" data-tab="elegir">¿Cuál me conviene?</button>
         <button role="tab" data-tab="tareas">Para qué</button>
         <button role="tab" data-tab="suscripciones">Suscripciones</button>
         <button role="tab" data-tab="explorar">Explorar</button>
@@ -61,7 +62,8 @@
         <p class="lead">Una comparación clara y elegante de los modelos de IA, pensada para lo que necesita cada persona.</p>
         <p class="hh-stats" id="heroStats"></p>
         <div class="hh-cta">
-          <button type="button" class="btn primary" data-go="tareas">Elegir por mi tarea</button>
+          <button type="button" class="btn primary" data-go="elegir">¿Cuál me conviene?</button>
+          <button type="button" class="btn" data-go="tareas">Elegir por mi tarea</button>
           <a class="btn" href="#homeNav">Ver todas las secciones</a>
         </div>
       </header>
@@ -117,6 +119,9 @@
       </div>
     </aside>
   </section>
+  <!-- ¿CUÁL ME CONVIENE? (test: quiz.js) -->
+  <section class="view" id="view-elegir"></section>
+
   <!-- PARA QUÉ -->
   <section class="view" id="view-tareas">
     <div class="landing" id="taskLanding">
@@ -360,6 +365,9 @@
 
 <script src="data.js"></script>
 <script src="config.js"></script>
+<script src="planes.js"></script>
+<script src="quiz-engine.js"></script>
+<script src="quiz.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

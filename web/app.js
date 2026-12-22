@@ -93,7 +93,10 @@
     }
     const eligible = parts.filter((p) => p.core || partial).length;
     const usedN = parts.filter((p) => p.used).length;
-    return { score: sw ? acc / sw : null, parts, eligible, usedN };
+    // Sin una parte mínima del peso no hay nota: si no, a quien le falta la prueba difícil le saldría mejor media
+    const coreW = parts.reduce((t, p) => t + (p.core ? p.w : 0), 0);
+    const enough = partial || sw >= coreW * (C.minGroupWeight ?? 0);
+    return { score: sw && enough ? acc / sw : null, parts, eligible, usedN };
   }
 
   for (const g of GROUPS) {
@@ -291,6 +294,18 @@
     front: "M4 19l5-7 5-3 6-3M4 4v16h16",
     wallet: "M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7l11-3.5V7M15.5 13.5h2",
     plans: "M4 18l5-5 4 2 7-8M4 20l5-3 4 1 7-5",
+    compass: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM15.5 8.5l-2 5-5 2 2-5z",
+    book: "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13v-3M8 7h7",
+    chat: "M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5",
+    image: "M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0",
+    tag: "M4 4h8l8 8-8 8-8-8zM8 8h.01",
+    info: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 11v5M12 8h.01",
+    users: "M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7zM3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 6.5M17.5 14.5A6 6 0 0 1 21 20",
+    calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+    mic: "M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3",
+    globe: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
+    phone: "M7 3h10v18H7zM11 18h2",
+    cloud: "M7 18a4 4 0 0 1 0-8a5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 18z",
   };
   // Logo de CleanAI: un trono con la chispa de la IA sentada en él
   let logoN = 0;
@@ -699,7 +714,7 @@
       this.missing = cfg.models.length - pts.length;
 
       const dom = (vals, log) => {
-        if (!vals.length) return [0, 1];
+        if (!vals.length) return log ? [0.1, 1] : [0, 1]; // sin puntos; en log, nunca 0
         let a = Math.min(...vals), b = Math.max(...vals);
         if (log) { if (a === b) { a /= 2; b *= 2; } return [a / 1.25, b * 1.25]; }
         if (a === b) { a -= 1; b += 1; }
@@ -1035,6 +1050,7 @@
   }
   function logTicks(a, b) {
     const out = [];
+    if (!(a > 0 && Number.isFinite(b))) return out; // con a = 0, log10 es -Infinity y el bucle no acabaría
     for (let k = Math.floor(Math.log10(a)); k <= Math.ceil(Math.log10(b)); k++) {
       for (const m of [1, 2, 5]) { const v = m * Math.pow(10, k); if (v >= a && v <= b) out.push(v); }
     }
@@ -1300,7 +1316,7 @@
   }
 
   /* ================= Cabecera plegable ================= */
-  const TAB_NAMES = { inicio: "Inicio", tareas: "Para qué", suscripciones: "Suscripciones", explorar: "Explorar", ranking: "Ranking", ponderar: "Ponderar", mapa: "Mapa", comparar: "Comparar" };
+  const TAB_NAMES = { inicio: "Inicio", elegir: "¿Cuál me conviene?", tareas: "Para qué", suscripciones: "Suscripciones", explorar: "Explorar", ranking: "Ranking", ponderar: "Ponderar", mapa: "Mapa", comparar: "Comparar" };
   const top = $("#top");
   let hdrClose = 0, hdrSettle = 0, hdrShut = false;
   function openHdr() {
@@ -1371,6 +1387,7 @@
   /* ================= Pestañas ================= */
   const VIEWS = {};
   function showTab(t, push = true) {
+    t = String(t).split("?")[0]; // «#elegir?…» lleva las respuestas del test
     if (!VIEWS[t]) t = "inicio";
     const changedTab = S.tab !== t;
     S.tab = t; store.set("tab", t);
@@ -2068,10 +2085,15 @@
   }
   VIEWS.comparar = renderComparar;
 
+  /* ================= Vista: ¿Cuál me conviene? (quiz.js, quiz-engine.js y planes.js) ================= */
+  if (window.AA_QUIZ && window.AA_PLANS) VIEWS.elegir = window.AA_QUIZ({ $, esc, nf, icon, coColor, coName: (c) => ((C.companies || {})[c] || {}).name || c, store, bindTip, MODELS, val, norm, PR, go: showTab,
+    scoreGroup: (v, id) => groupScore({ v }, GROUP.get(id)).score });
+
   /* ================= Vista: Inicio ================= */
-  // Áreas para las gráficas de la portada: índice general + grupos de tareas (sin «Eficiencia», que ya mezcla precio)
+  // Áreas para las gráficas de la portada: índice general + grupos de tareas (sin «Eficiencia», que ya mezcla
+  // precio, ni los grupos en los que ningún modelo tiene nota, como «Visual» si solo hay datos parciales)
   const HOME_AREAS = [{ id: "intelligence_index", name: "Índice general", short: "General", icon: "trophy" },
-    ...GROUPS.filter((g) => g.id !== "efficiency").map((g) => ({ id: "grp__" + g.id, name: g.name, short: g.short || g.name, icon: g.icon }))];
+    ...GROUPS.filter((g) => g.id !== "efficiency" && METRICS.get("grp__" + g.id).n > 0).map((g) => ({ id: "grp__" + g.id, name: g.name, short: g.short || g.name, icon: g.icon }))];
   const AREA = new Map(HOME_AREAS.map((a) => [a.id, a]));
   // by: comparar modelos o suscripciones (común a las dos tarjetas)
   const HOME = { sc: store.get("hSc", "intelligence_index"), rk: store.get("hRk", "intelligence_index"), all: false, by: PR ? store.get("hBy", "models") : "models" };
@@ -2155,6 +2177,7 @@
 
     // Secciones
     const NAV = [
+      ["elegir", "compass", "Un test de dos minutos: qué suscripción, o qué combinación, encaja con tu uso, tu bolsillo y tus descuentos."],
       ["tareas", "target", "Elige una tarea y te digo qué modelo rinde más, cuál da casi lo mismo por mucho menos y cuál termina antes."],
       ...(PR ? [["suscripciones", "plans", "Compara planes de pago: la frontera de cada uno y lo mejor que te da cada suscripción en tu área."]] : []),
       ["explorar", "scatter", "Cruza dos métricas cualesquiera y busca la frontera de Pareto, con zoom y destacados."],
@@ -2227,9 +2250,15 @@
       seg.querySelector('[data-m="api"]').textContent = PRICE.mode === "usd" ? "$ de API" : "€ de API";
       segInk(seg);
     });
+    // Avisos de comparabilidad: empresas sin plan estimado (van a precio de API) y modelos sin coste publicado
+    const noPlan = PRICE.mode === "sub" ? COMPANIES.filter((c) => !PROVIDERS.includes(c)).map(coName) : [];
+    const noCost = [...new Set(MODELS.filter((m) => m.raw[COST] == null).map((m) => m.name))];
+    const listES = (a) => a.join(", ").replace(/, ([^,]*)$/, " y $1");
+    const caveat = (noPlan.length ? ` ${listES(noPlan)} van a precio de API: no hay estimaciones de lo que rinden sus planes.` : "") +
+      (noCost.length ? ` Sin coste publicado, no salen: ${listES(noCost)}.` : "");
     $("#hpSub").textContent = bySubs
       ? "Cada línea es la frontera de Pareto de un plan: los modelos que incluye que ningún otro del mismo plan mejora a la vez en nota y en € por tarea. Arriba a la izquierda, mejor."
-      : "Arriba a la izquierda está lo mejor: más nota por menos dinero. Los puntos rellenos forman la frontera: ningún otro modelo los mejora en las dos cosas a la vez.";
+      : "Arriba a la izquierda está lo mejor: más nota por menos dinero. Los puntos rellenos forman la frontera: ningún otro modelo los mejora en las dos cosas a la vez." + caveat;
     $("#hrTitle").textContent = bySubs ? "Lo mejor de cada suscripción" : "Inteligencia bruta";
     $("#hrSub").textContent = bySubs
       ? "El mejor modelo al que da acceso cada plan, ordenado por nota. Debajo, la cuota mensual."
@@ -2670,7 +2699,7 @@
         const rows = FAM_ORDER.map((f) => {
           const m = MODELS.find((x) => x.family === f);
           const plan = PLAN.get(PRICE.plan[m.provider]);
-          if (!plan) return "";
+          if (!plan) return `<li>${famIcon(f)}<span>${esc(famLong(f))}</span><span class="pr-y">sin plan estimado, a precio de API</span></li>`;
           const y = planYield(plan, f);
           const what = (plan.payg || []).includes(f) ? "se paga aparte, a precio de API" : `1 € rinde ≈ <b>${nf1(y)} €</b> de API`;
           return `<li>${famIcon(f)}<span>${esc(famLong(f))} <span class="pr-p">· ${esc(plan.short)}</span></span><span class="pr-y">${what}</span></li>`;
@@ -2705,7 +2734,7 @@
   /* ================= Arranque ================= */
   const fetched = (D.meta.fetched_at || "").slice(0, 10);
   $("#foot").innerHTML = `Datos: <a href="https://artificialanalysis.ai" target="_blank" rel="noopener">Artificial Analysis</a> (descargados el ${esc(fetched)}). ` +
-    `CyberBench, CWE-bench y SWE-bench Pro son externos (Vals AI, benchmarklist.com) y se editan a mano en <code>data/external_benchmarks.json</code>. ` +
+    `CyberBench es externo (Vals AI) y se edita a mano en <code>data/external_benchmarks.json</code>. ` +
     `Los costes en € de suscripción son estimaciones de terceros (planes y fuentes en <code>web/config.js</code> y <code>data/subscriptions_research.md</code>). Para actualizar: <code>python3 scripts/fetch_aa.py</code>. Los grupos y plantillas están en <code>web/config.js</code>. Atajos: teclas 1–${Object.keys(TAB_NAMES).length} para cambiar de sección.`;
   $("#brand").innerHTML = logoSVG(26) + `<span class="bn">CleanAI</span>`;
   if (!PR) { delete TAB_NAMES.suscripciones; delete VIEWS.suscripciones; document.querySelector('#tabs [data-tab="suscripciones"]').remove(); $("#view-suscripciones").remove(); }

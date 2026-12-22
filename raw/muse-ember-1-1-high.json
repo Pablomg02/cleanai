@@ -1,0 +1,222 @@
+{
+ "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+ "slug": "muse-ember-1-1-high",
+ "name": "Muse Ember 1.1 (High)",
+ "shortName": "Muse Ember 1.1 (high)",
+ "suffix": "High",
+ "chartDefaultSelected": false,
+ "chartHighlighted": false,
+ "releaseDate": "2026-12-08",
+ "knowledgeCutoffDate": null,
+ "isReasoning": true,
+ "effort": {
+  "slug": "high",
+  "label": "high",
+  "level": 40
+ },
+ "release": {
+  "slug": "muse-ember-1-1",
+  "name": "Muse Ember 1.1",
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "max",
+   "label": "max"
+  }
+ },
+ "deprecated": false,
+ "isOpenWeights": false,
+ "openSourceCategorization": "proprietary",
+ "parameters": null,
+ "inferenceParametersActiveBillions": null,
+ "sizeClass": "small",
+ "contextWindowTokens": 1048576,
+ "licenseName": null,
+ "licenseUrl": null,
+ "modelWeightsSourceUrl": null,
+ "microevalsEnabled": false,
+ "intelligenceIndex": 33.5740437145038,
+ "progressIndex": 327.751059892999,
+ "capabilities": {
+  "financeAndAccounting": 44.2159987028426,
+  "strategyAndOps": 45.1212098139217,
+  "legal": 39.2005070299898,
+  "engineering": 39.1223276377686,
+  "economics": 43.7464
+ },
+ "omniscience": 8.333333333333334,
+ "omniscienceAccuracy": 0.24666666666666667,
+ "omniscienceHallucinationRate": 0.2168141592920354,
+ "gdpPdfAllPass": 0.438,
+ "gdpval": null,
+ "itBenchSre": null,
+ "tau2": null,
+ "tauBanking": null,
+ "terminalbenchHard": null,
+ "terminalBench21": null,
+ "terminalBench40": null,
+ "terminalBench41": 0.419191919191919,
+ "frontiercode": null,
+ "frontiercode20": 0.259322474747475,
+ "terminalBenchScience": 0.242857142857143,
+ "healthbench": null,
+ "vials": null,
+ "mkaClimbWsr": null,
+ "frontierphysics": 0.06466982546517132,
+ "calendarbench": null,
+ "atlasFinance": null,
+ "tinkerbench": null,
+ "inboxbench": null,
+ "morningbrief": null,
+ "healthbenchProfessional": null,
+ "hleDiamond": 0.276,
+ "critptAgenticHard": null,
+ "scicode": null,
+ "lcr": null,
+ "ifbench": null,
+ "hle": null,
+ "gpqa": null,
+ "critpt": null,
+ "apexAgents": null,
+ "mmmuPro": null,
+ "livecodebench": null,
+ "aime25": null,
+ "analystAgent": null,
+ "automationbenchPartialScore": 0.5763872267314237,
+ "price1mInputTokens": 0.07,
+ "price1mOutputTokens": 0.35,
+ "cacheHitPrice": 0.002,
+ "cacheHitDiscountPercent": 0.9714285714285714,
+ "pricePer1k1mpImages": null,
+ "price1mBlended0To3To1": 0.14,
+ "price1mBlended7To2To1": 0.0504,
+ "price1mBlended0To1To1": 0.21,
+ "price1mBlended100To1To1": 0.00607843137254902,
+ "price1mBlended0To100To1": 0.07277227722772278,
+ "intelligenceIndexTimePerTask": 272.6243155289881,
+ "intelligenceIndexCost": {
+  "total": 48.867588849576,
+  "input": 20.91835634957601,
+  "nonCacheInput": 0.06554891000000002,
+  "cacheRead": 11.642917513836,
+  "cacheWrite": 9.209889925740004,
+  "output": 27.9492325,
+  "reasoning": 20.585165999999997,
+  "answer": 7.3640665
+ },
+ "intelligenceIndexCostPerTask": {
+  "cost": {
+   "total": 0.0629968007950791,
+   "input": 0.034388072435990805,
+   "nonCacheInput": 5.264171500000002e-06,
+   "cacheRead": 0.019722480931317482,
+   "cacheWrite": 0.014660327333173316,
+   "output": 0.028608728359088315,
+   "reasoning": 0.016915593260890312,
+   "answer": 0.011693135098198006
+  },
+  "evaluations": [
+   {
+    "slug": "aa-briefcase",
+    "weightedCostPerTask": 0.012167505821538456
+   },
+   {
+    "slug": "automationbench-aa",
+    "weightedCostPerTask": 0.0005740191639279999
+   },
+   {
+    "slug": "terminalbench-4-1",
+    "weightedCostPerTask": 0.010497850622000012
+   },
+   {
+    "slug": "frontiercode-2-0",
+    "weightedCostPerTask": 0.005855677665409087
+   },
+   {
+    "slug": "omniscience",
+    "weightedCostPerTask": 0.0001306821845
+   },
+   {
+    "slug": "gdp-pdf",
+    "weightedCostPerTask": 0.0004035968129479999
+   },
+   {
+    "slug": "hle-diamond",
+    "weightedCostPerTask": 0.000892425177
+   },
+   {
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 0.010312407987155556
+   },
+   {
+    "slug": "terminal-bench-science",
+    "weightedCostPerTask": 0.022162635360600005
+   }
+  ]
+ },
+ "canonicalIntelligenceIndexTokenCount": {
+  "input": 5953965026,
+  "output": 79854950,
+  "answer": 21040190,
+  "reasoning": 58814760
+ },
+ "intelligenceIndexOutputTokensPerTask": {
+  "reasoning": 48330.26645968661,
+  "answer": 33408.95742342288,
+  "output": 81739.22388310949
+ },
+ "intelligenceIndexInputTokensPerTask": 10070748.9157255,
+ "briefcaseBreakdown": {
+  "overall": {
+   "elo": 1431.44,
+   "lower95ci": 1421.8,
+   "upper95ci": 1441.75
+  }
+ },
+ "headline": {
+  "outputSpeed": 299.823673924706,
+  "timeToFirstToken": 5.10483823102496,
+  "timeToFirstAnswerToken": 5.10483823102496
+ },
+ "multiTurn": {
+  "timeToFirstToken": 4.18747658205001
+ },
+ "workloads": {
+  "1k": {
+   "timeToFirstToken": 7.10814599649979
+  },
+  "10k": {
+   "timeToFirstToken": 4.93625376350005
+  }
+ },
+ "performanceDataSource": {
+  "type": "firstParty",
+  "providerName": "Meta"
+ },
+ "priceDataSource": {
+  "type": "firstParty",
+  "providerName": "Meta"
+ },
+ "creator": {
+  "id": "e1694725-0192-4e54-b1b8-c97e816c6cbe",
+  "slug": "meta",
+  "name": "Meta",
+  "logo": "/img/logos/meta.svg",
+  "color": "#0089f4",
+  "country": "us"
+ },
+ "hosts": [
+  {
+   "slug": "meta",
+   "name": "Meta",
+   "logo": "/img/logos/meta.svg"
+  }
+ ],
+ "inputModalityText": true,
+ "inputModalityImage": true,
+ "inputModalitySpeech": false,
+ "inputModalityVideo": false,
+ "outputModalityText": true,
+ "outputModalityImage": false,
+ "outputModalitySpeech": false,
+ "outputModalityVideo": false
+}

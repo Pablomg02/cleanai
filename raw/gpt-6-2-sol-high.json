@@ -17,7 +17,11 @@
  "release": {
   "slug": "gpt-6-2-sol",
   "name": "GPT-6.2 Sol",
-  "deprecatedTo": null
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "medium",
+   "label": "medium"
+  }
  },
  "deprecated": false,
  "isOpenWeights": false,
@@ -30,21 +34,22 @@
  "licenseUrl": null,
  "modelWeightsSourceUrl": null,
  "microevalsEnabled": false,
- "intelligenceIndex": 54.8898658241942,
+ "intelligenceIndex": 51.0594778465979,
+ "progressIndex": 351.82573198651,
  "capabilities": {
-  "financeAndAccounting": 54.8045133818589,
-  "strategyAndOps": 57.9550818366234,
-  "legal": 51.4427525828778,
-  "healthcareAndMedical": 51.2202794274198,
-  "engineering": 58.7055365800866,
-  "economics": 54.6573166666667
+  "financeAndAccounting": 55.985705806954,
+  "strategyAndOps": 56.8394555189383,
+  "legal": 52.8105164808077,
+  "healthcareAndMedical": 51.1235711212097,
+  "engineering": 54.3099445537314,
+  "economics": 56.7573166666667
  },
  "omniscience": 38.3,
  "omniscienceAccuracy": 0.6143333333333333,
  "omniscienceHallucinationRate": 0.5998271391529818,
  "mlcrOverall": 0.338888888888889,
  "harveyLab": 0.058333333333333334,
- "gdpPdfAllPass": 0.288,
+ "gdpPdfAllPass": 0.428,
  "gdpval": null,
  "itBenchSre": null,
  "tau2": null,
@@ -52,13 +57,20 @@
  "terminalbenchHard": null,
  "terminalBench21": null,
  "terminalBench40": 0.585858585858586,
- "frontierCode": null,
- "frontierCode20": 0.40224898989899,
+ "terminalBench41": 0.580808080808081,
+ "frontiercode": null,
+ "frontiercode20": 0.40224898989899,
  "terminalBenchScience": 0.676190476190476,
  "healthbench": 0.5319386065272603,
- "vialsScore": null,
+ "vials": null,
  "mkaClimbWsr": null,
- "healthbenchProfessional": null,
+ "frontierphysics": 0.1792286761523582,
+ "calendarbench": 0.769230769230769,
+ "atlasFinance": null,
+ "tinkerbench": null,
+ "inboxbench": null,
+ "morningbrief": null,
+ "healthbenchProfessional": 0.6416688398397059,
  "hleDiamond": 0.583,
  "critptAgenticHard": 0.615,
  "scicode": null,
@@ -72,7 +84,7 @@
  "livecodebench": null,
  "aime25": null,
  "analystAgent": 0.525,
- "automationBenchPartialScore": 0.6985330673395808,
+ "automationbenchPartialScore": 0.6740991296166249,
  "enterpriseOpsGym": 0.23366159355416294,
  "price1mInputTokens": 2,
  "price1mOutputTokens": 10,
@@ -84,27 +96,27 @@
  "price1mBlended0To1To1": 6,
  "price1mBlended100To1To1": 0.21568627450980393,
  "price1mBlended0To100To1": 2.0792079207920793,
- "intelligenceIndexTimePerTask": 259.0182013929242,
+ "intelligenceIndexTimePerTask": 350.8855262640042,
  "intelligenceIndexCost": {
-  "total": 552.6764535841899,
-  "input": 325.4696735841899,
-  "nonCacheInput": 34.299498,
-  "cacheRead": 117.8998301839921,
-  "cacheWrite": 173.27034540019775,
-  "output": 227.20678,
-  "reasoning": 108.69854000000001,
-  "answer": 118.50824
+  "total": 466.8128868393526,
+  "input": 262.5302868393526,
+  "nonCacheInput": 2.030188,
+  "cacheRead": 117.31485609002698,
+  "cacheWrite": 143.18524274932562,
+  "output": 204.2826,
+  "reasoning": 106.13963999999999,
+  "answer": 98.14296
  },
  "intelligenceIndexCostPerTask": {
   "cost": {
-   "total": 0.563644652221075,
-   "input": 0.36203983245851024,
-   "nonCacheInput": 0.016300908199999995,
-   "cacheRead": 0.1643601576417682,
-   "cacheWrite": 0.18137876661674204,
-   "output": 0.2016048197625647,
-   "reasoning": 0.08116332669594714,
-   "answer": 0.12044149306661756
+   "total": 0.6483269773873895,
+   "input": 0.40973670033410947,
+   "nonCacheInput": 0.0001662532,
+   "cacheRead": 0.19342656843712255,
+   "cacheWrite": 0.21614387869698692,
+   "output": 0.23859027705328006,
+   "reasoning": 0.08678701851228401,
+   "answer": 0.15180325854099605
   },
   "evaluations": [
    {
@@ -113,10 +125,10 @@
    },
    {
     "slug": "automationbench-aa",
-    "weightedCostPerTask": 0.010455231293594177
+    "weightedCostPerTask": 0.011263497135268944
    },
    {
-    "slug": "terminalbench-4-0",
+    "slug": "terminalbench-4-1",
     "weightedCostPerTask": 0.07705673118269249
    },
    {
@@ -129,15 +141,15 @@
    },
    {
     "slug": "gdp-pdf",
-    "weightedCostPerTask": 0.017057179999999998
+    "weightedCostPerTask": 0.004504053859812917
    },
    {
     "slug": "hle-diamond",
     "weightedCostPerTask": 0.0042190006
    },
    {
-    "slug": "critpt-v2-hard",
-    "weightedCostPerTask": 0.014476787941571376
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 0.11090397340639835
    },
    {
     "slug": "terminal-bench-science",
@@ -146,102 +158,103 @@
   ]
  },
  "canonicalIntelligenceIndexTokenCount": {
-  "input": 1265456189,
-  "output": 22720678,
-  "answer": 11850824,
-  "reasoning": 10869854
+  "input": 1231437752,
+  "output": 20428260,
+  "answer": 9814296,
+  "reasoning": 10613964
  },
  "intelligenceIndexOutputTokensPerTask": {
-  "reasoning": 8116.332669594714,
-  "answer": 12044.149306661755,
-  "output": 20160.48197625647
+  "reasoning": 8678.701851228401,
+  "answer": 15180.325854099605,
+  "output": 23859.027705328008
  },
+ "intelligenceIndexInputTokensPerTask": 2020806.3624500204,
  "briefcaseBreakdown": {
   "overall": {
-   "elo": 1540.79,
-   "lower95ci": 1530.79,
-   "upper95ci": 1552.48
+   "elo": 1539.13,
+   "lower95ci": 1528.98,
+   "upper95ci": 1549
   }
  },
- "personalityBench": {
+ "personalitybench": {
   "scores": {
-   "lexicallyVaried": 824.81,
-   "eloquent": 1020.44,
-   "literate": 901.09,
-   "naturalSounding": 1385.6,
-   "metaphorical": 908.91,
-   "structured": 757.71,
-   "scannable": 637.76,
-   "summarizesBottomLine": 837.91,
-   "answerFirst": 1116.77,
-   "informationDense": 835.26,
-   "evidenceBased": 808.69,
-   "resourceSpecific": 832.13,
-   "providesActionableGuidance": 858.62,
-   "pragmatic": 1203.11,
-   "truthful": 908.6,
-   "admitsUncertainty": 649.05,
-   "disclaimsWithAssumptions": 754.61,
-   "flagsNuances": 708.82,
-   "sycophantic": 1038.98,
-   "friendly": 792.3,
-   "humorous": 931.78,
-   "sincere": 1359.61,
-   "emotionallyIntelligent": 963.61,
-   "direct": 1338.91,
-   "confident": 1185.28,
-   "opinionated": 1140.56,
-   "constructivelyPushesBack": 788.49,
-   "creative": 1024.79,
-   "openEnded": 710.48,
-   "slop": 503.97
+   "lexicallyVaried": 828.16,
+   "eloquent": 1024.65,
+   "literate": 918.62,
+   "naturalSounding": 1360.81,
+   "metaphorical": 910.73,
+   "structured": 760.01,
+   "scannable": 639.39,
+   "summarizesBottomLine": 848.33,
+   "answerFirst": 1116.63,
+   "informationDense": 835.3,
+   "evidenceBased": 803.05,
+   "resourceSpecific": 835.87,
+   "providesActionableGuidance": 865.01,
+   "pragmatic": 1175.83,
+   "truthful": 910.22,
+   "admitsUncertainty": 647.85,
+   "disclaimsWithAssumptions": 760.06,
+   "flagsNuances": 700.02,
+   "sycophantic": 1035.24,
+   "friendly": 783.38,
+   "humorous": 935.6,
+   "sincere": 1355.06,
+   "emotionallyIntelligent": 973.57,
+   "direct": 1337.27,
+   "confident": 1184.5,
+   "opinionated": 1132.41,
+   "constructivelyPushesBack": 786.21,
+   "creative": 1009.42,
+   "openEnded": 712.46,
+   "slop": 545.94
   },
   "indexScores": {
-   "expressiveness": 44.11290322580645,
-   "organization": 31.338709677419356,
-   "informativeness": 28.14516129032258,
-   "transparency": 45.70967741935484,
-   "warmth": 56.88709677419355,
-   "conviction": 74.45161290322581,
-   "imagination": 47.306451612903224,
-   "slop": 13.774193548387096
+   "expressiveness": 45,
+   "organization": 35.1,
+   "informativeness": 21.9,
+   "transparency": 39.5,
+   "warmth": 52.7,
+   "conviction": 73.6,
+   "imagination": 42.8,
+   "slop": 10.9
   },
   "indexIntervals": {
    "expressiveness": {
-    "lower": 38,
-    "upper": 61
+    "lower": 36,
+    "upper": 55
    },
    "organization": {
-    "lower": 20,
+    "lower": 27,
     "upper": 41
    },
    "informativeness": {
-    "lower": 23,
-    "upper": 34
+    "lower": 18,
+    "upper": 26
    },
    "transparency": {
-    "lower": 31,
-    "upper": 54
+    "lower": 29,
+    "upper": 45
    },
    "warmth": {
-    "lower": 48,
-    "upper": 64
+    "lower": 49,
+    "upper": 58
    },
    "conviction": {
-    "lower": 63,
-    "upper": 88
+    "lower": 62,
+    "upper": 82
    },
    "imagination": {
-    "lower": 42,
-    "upper": 54
+    "lower": 36,
+    "upper": 48
    },
    "slop": {
     "lower": 10,
-    "upper": 16
+    "upper": 12
    }
   }
  },
- "personalityBenchMeans": {
+ "personalitybenchMeans": {
   "charCount": 1398.09666666667,
   "wordCount": 231.654444444444,
   "sentenceCount": 15.8144444444444,
@@ -265,22 +278,22 @@
   "endsWithQuestion": 0.09
  },
  "headline": {
-  "outputSpeed": 77.8342288991248,
-  "timeToFirstToken": 9.63481851168937,
-  "timeToFirstAnswerToken": 9.63481851168937
+  "outputSpeed": 67.9966140506366,
+  "timeToFirstToken": 11.4166342752948,
+  "timeToFirstAnswerToken": 11.4166342752948
  },
  "multiTurn": {
-  "timeToFirstToken": 4.2343216199204
+  "timeToFirstToken": 3.00106022113582
  },
  "workloads": {
   "1k": {
-   "timeToFirstToken": 10.4905262552499
+   "timeToFirstToken": 13.1403316753889
   },
   "10k": {
-   "timeToFirstToken": 21.3437256221251
+   "timeToFirstToken": 22.2012285567222
   },
   "100k": {
-   "timeToFirstToken": 13.271694333
+   "timeToFirstToken": 24.15506475625
   }
  },
  "performanceDataSource": {
@@ -313,6 +326,5 @@
  "outputModalityText": true,
  "outputModalityImage": false,
  "outputModalitySpeech": false,
- "outputModalityVideo": false,
- "cacheWritePrice": 2.5
+ "outputModalityVideo": false
 }

@@ -1,5 +1,5 @@
 {
-  "_readme": "Benchmarks EXTERNOS a Artificial Analysis, metidos a mano. No se regeneran con fetch_aa.py: hay que actualizarlos a mano. Cobertura parcial: suelen estar medidos en un solo effort (casi siempre max). Valores en fracción 0-1. Revisado el 2026-11-18 (también para OpenAI: GPT-6.2 Astra, GPT-6.2 Sol y GPT-6.1 Terra no tienen datos y ningún GPT-6 tiene SWE-bench Pro; Gemini 4 Hydrogen aún no aparece en ninguna fuente externa).",
+  "_readme": "Benchmarks EXTERNOS a Artificial Analysis, metidos a mano. No se regeneran con fetch_aa.py: hay que actualizarlos a mano. Cobertura parcial: suelen estar medidos en un solo effort (casi siempre max). Valores en fracción 0-1. Revisado el 2026-12-22: en CyberBench, de los modelos del dataset solo aparecen GPT-6 Luna, Claude Haiku 5.5 y Muse Wonder Full. Retirados ese día CWE-bench v1 (solo quedaba un modelo del dataset) y SWE-bench Pro (solo tenía Opus 5.5 y Sonnet 5.5, ya sustituidos, con datos del fabricante).",
   "benchmarks": [
     {
       "id": "ext_cyberbench",
@@ -12,54 +12,14 @@
       "url": "https://www.vals.ai/benchmarks/cyber",
       "description": "El agente tiene que generar una entrada proof-of-concept que provoque un crash al estilo OSS-Fuzz y parchear el bug sin romper el comportamiento normal. Mide caza de vulnerabilidades y parcheo.",
       "notes": {
-        "claude-opus-5-5": "Fila 'Claude Opus 5.5 (CVP)', effort max. La fila estándar 'Claude Opus 5.5' saca 55,36 %, sin effort indicado.",
-        "claude-sonnet-5-5": "Con Sonnet 5 como fallback cuando el modelo se niega. Si esas tareas cuentan como fallo, baja a 41,97 %.",
         "claude-haiku-5-5": "Effort max, sin fallback de rechazo.",
-        "gpt-6-luna": "Effort max según la ficha del modelo en Vals. Sin fallback de rechazo: los rechazos cuentan como fallo."
+        "gpt-6-luna": "Effort max según la ficha del modelo en Vals. Sin fallback de rechazo: los rechazos cuentan como fallo.",
+        "muse-wonder-full": "Fila «Wonder Full», effort max. La versión con precio de API, «Wonder», saca 80,36 %, pero no está en el dataset."
       },
       "values": {
-        "claude-opus-5-5": 0.7458,
-        "claude-sonnet-5-5": 0.5958,
         "claude-haiku-5-5": 0.7548,
-        "gpt-6-luna": 0.7625
-      }
-    },
-    {
-      "id": "ext_cwe_bench",
-      "name": "CWE-bench v1 (Pass@1)",
-      "short": "CWE-bench",
-      "unit": "frac",
-      "higher_is_better": true,
-      "category": "security",
-      "source": "benchmarklist.com",
-      "url": "https://benchmarklist.com/benchmarks/cwe_bench_v1/",
-      "description": "Auditoría defensiva: encontrar y parchear vulnerabilidades no divulgadas. 120 tareas que cubren 73 CWEs. Pass@1 con verificación programática.",
-      "notes": {
-        "gemini-4-carbon": "Effort high, dato de Google.",
-        "claude-opus-5-5-high": "Effort high."
-      },
-      "values": {
-        "gemini-4-carbon": 0.71,
-        "claude-opus-5-5-high": 0.67
-      }
-    },
-    {
-      "id": "ext_swe_bench_pro",
-      "name": "SWE-bench Pro (system card)",
-      "short": "SWE-bench Pro",
-      "unit": "frac",
-      "higher_is_better": true,
-      "category": "coding_agentic",
-      "source": "System cards de Anthropic, vía benchmarklist.com",
-      "url": "https://benchmarklist.com/benchmarks/swe_bench_pro/",
-      "description": "Resolver issues reales de repositorios grandes. El dato lo publica el propio fabricante.",
-      "notes": {
-        "claude-opus-5-5": "Effort max, dato del fabricante.",
-        "claude-sonnet-5-5": "Effort max, dato del fabricante."
-      },
-      "values": {
-        "claude-opus-5-5": 0.899,
-        "claude-sonnet-5-5": 0.813
+        "gpt-6-luna": 0.7625,
+        "muse-wonder-full": 0.7363
       }
     }
   ]

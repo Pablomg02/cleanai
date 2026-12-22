@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
 Descarga los datos de Artificial Analysis (artificialanalysis.ai) para los
-modelos definidos en FAMILIES (Claude Fable 5.2, Opus 5.5, Sonnet 5.5,
-Haiku 5.5, Gemini 4 Carbon, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra y
-GPT-6 Luna) en todos sus niveles de effort, y genera:
+modelos definidos en FAMILIES (Anthropic, Google, OpenAI, Meta, Kimi y Mistral)
+en todos sus niveles de effort, y genera:
 
   data/aa_models.json        -> "mega json": metadatos, catálogo de benchmarks y modelos (registro completo)
   data/models_flat.csv       -> 1 fila por modelo/effort, todas las métricas aplanadas
@@ -12,18 +11,19 @@ GPT-6 Luna) en todos sus niveles de effort, y genera:
 
 Los datos se extraen del payload de Next.js embebido en la página /models/<slug base>
 de cada familia, que trae los registros de todos sus efforts (desde nov. 2026 las URLs
-/models/<slug>-<effort> redirigen a la base). El precio de cache write, que ya no viene en
-esas páginas, se toma de /evaluations/artificial-analysis-intelligence-index (es por modelo,
-igual en todos los efforts). La API pública antigua /api/v2/data/* fue retirada.
+/models/<slug>-<effort> redirigen a la base). El Cyber Index no viene en esas páginas: se toma de
+/evaluations/artificial-analysis-cyber-index. La API pública antigua /api/v2/data/* fue retirada.
 
 Uso:  python3 scripts/fetch_aa.py            (desde la carpeta del proyecto)
 """
 import csv
+import html
 import json
 import re
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -36,23 +36,36 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 # Para añadir un modelo: busca su slug en https://artificialanalysis.ai/models/<slug>; los efforts
 # disponibles están en el payload de esa página (`python3 scripts/update_tools.py discover` los lista).
 # El slug base (sin sufijo) corresponde al effort por defecto de esa familia
-# (max en Claude y GPT, high en Gemini 4 Carbon, xhigh en Gemini 4 Hydrogen); el resto lleva sufijo "-<effort>".
-# Las variantes "-non-reasoning" de GPT no se descargan: no son un nivel de effort.
+# (casi siempre max; high en Gemini 4 Carbon y xhigh en Neon, Helium e Hydrogen); el resto lleva sufijo "-<effort>".
+# No se descargan las variantes "-non-reasoning" (no son un nivel de effort) ni las que AA lista sin
+# Intelligence Index (gpt-6-3-astra-persistent, kimi-k3-1-pro-high).
 STD_EFFORTS = [("max", ""), ("xhigh", "-xhigh"), ("high", "-high"), ("medium", "-medium"), ("low", "-low")]
 FAMILIES = {
     # slug base: (proveedor, nombre visible, familia, versión, [(effort, sufijo), ...])
     "claude-fable-5-2": ("Anthropic", "Claude Fable 5.2", "Fable", "5.2", STD_EFFORTS),
-    "claude-opus-5-5": ("Anthropic", "Claude Opus 5.5", "Opus", "5.5", STD_EFFORTS),
-    "claude-sonnet-5-5": ("Anthropic", "Claude Sonnet 5.5", "Sonnet", "5.5", STD_EFFORTS),
+    "claude-opus-5-6": ("Anthropic", "Claude Opus 5.6", "Opus", "5.6", STD_EFFORTS),
+    "claude-sonnet-5-6": ("Anthropic", "Claude Sonnet 5.6", "Sonnet", "5.6", STD_EFFORTS),
     "claude-haiku-5-5": ("Anthropic", "Claude Haiku 5.5", "Haiku", "5.5", STD_EFFORTS),
     "gemini-4-carbon": ("Google", "Gemini 4 Carbon", "Gemini Carbon", "4",
                         [("high", ""), ("medium", "-medium"), ("low", "-low")]),
+    "gemini-4-neon": ("Google", "Gemini 4 Neon", "Gemini Neon", "4",
+                      [("xhigh", ""), ("high", "-high"), ("medium", "-medium"), ("low", "-low")]),
+    "gemini-helium": ("Google", "Gemini Helium", "Gemini Helium", "",
+                      [("xhigh", ""), ("high", "-high"), ("medium", "-medium"), ("low", "-low"), ("minimal", "-minimal")]),
     "gemini-4-hydrogen": ("Google", "Gemini 4 Hydrogen", "Gemini Hydrogen", "4",
                           [("xhigh", ""), ("high", "-high"), ("medium", "-medium"), ("low", "-low")]),
-    "gpt-6-2-astra": ("OpenAI", "GPT-6.2 Astra", "GPT Astra", "6.2", STD_EFFORTS),
+    "gpt-6-3-astra": ("OpenAI", "GPT-6.3 Astra", "GPT Astra", "6.3", STD_EFFORTS),
     "gpt-6-2-sol": ("OpenAI", "GPT-6.2 Sol", "GPT Sol", "6.2", STD_EFFORTS),
     "gpt-6-1-terra": ("OpenAI", "GPT-6.1 Terra", "GPT Terra", "6.1", STD_EFFORTS),
     "gpt-6-luna": ("OpenAI", "GPT-6 Luna", "GPT Luna", "6", STD_EFFORTS),
+    # Muse Wonder Full solo se vende con suscripción a Muse Code: no tiene precio de API ni coste por tarea
+    "muse-wonder-full": ("Meta", "Muse Wonder Full", "Muse Wonder Full", "1.0", [("max", "")]),
+    "muse-ember-1-1": ("Meta", "Muse Ember 1.1", "Muse Ember", "1.1", [("max", ""), ("xhigh", "-xhigh"), ("high", "-high")]),
+    "kimi-k3-1-pro": ("Kimi", "Kimi K3.1 Pro", "Kimi Pro", "3.1", [("max", "")]),
+    # Kimi K3.2 Flash (21-12-2026) aún no está en la API: AA todavía no da precio, coste ni velocidad
+    "kimi-k3-2-flash": ("Kimi", "Kimi K3.2 Flash", "Kimi Flash", "3.2", [("max", "")]),
+    "mistral-5-0-flash": ("Mistral", "Mistral 5 Flash", "Mistral Flash", "5", [("max", "")]),
+    "mistral-5-0-nano": ("Mistral", "Mistral 5 Nano", "Mistral Nano", "5", [("max", "")]),
 }
 
 # ---------------------------------------------------------------------------
@@ -62,7 +75,7 @@ FAMILIES = {
 # ---------------------------------------------------------------------------
 METRICS = [
     # --- Índices compuestos
-    ("intelligence_index", "intelligenceIndex", "AA Intelligence Index v5.0.1", "index", True, "index", "artificial-analysis-intelligence-index"),
+    ("intelligence_index", "intelligenceIndex", "AA Intelligence Index v5.1", "index", True, "index", "artificial-analysis-intelligence-index"),
     ("cap_engineering", "capabilities.engineering", "Engineering Index", "index", True, "domain_index", None),
     ("cap_economics", "capabilities.economics", "Economics Index", "index", True, "domain_index", None),
     ("cap_finance_accounting", "capabilities.financeAndAccounting", "Finance & Accounting Index", "index", True, "domain_index", None),
@@ -70,29 +83,24 @@ METRICS = [
     ("cap_legal", "capabilities.legal", "Legal Index", "index", True, "domain_index", None),
     ("cap_healthcare_medical", "capabilities.healthcareAndMedical", "Healthcare & Medical Index", "index", True, "domain_index", None),
     # --- Software / agentes
-    ("terminal_bench_4_0", "terminalBench40", "Terminal-Bench 4.0", "frac", True, "coding_agentic", "terminalbench-4-0"),
-    ("frontiercode_2_0", "frontierCode20", "FrontierCode-AA 2.0", "frac", True, "coding_agentic", "frontiercode-2-0"),
-    ("frontiercode_1_1", "frontierCode", "FrontierCode 1.1", "frac", True, "coding_agentic", "frontiercode"),
-    ("scicode", "scicode", "SciCode", "frac", True, "coding_science", "scicode"),
-    ("automationbench", "automationBenchPartialScore", "AutomationBench-AA (partial score)", "frac", True, "agentic", "automationbench-aa"),
-    ("itbench_sre", "itBenchSre", "ITBench-AA (SRE)", "frac", True, "agentic", "itbench-aa"),
-    ("analyst_agent", "analystAgent", "AA-AnalystAgent", "frac", True, "agentic", "aa-analyst-agent"),
-    ("code2video_elo", "code2videoElo", "Code2Video-AA (Elo)", "elo", True, "coding_visual", "code2video-aa"),
+    ("terminal_bench_4_1", "terminalBench41", "Terminal-Bench 4.1", "frac", True, "coding_agentic", "terminalbench-4-1"),
+    ("frontiercode_2_0", "frontiercode20", "FrontierCode-AA 2.0", "frac", True, "coding_agentic", "frontiercode-2-0"),
+    ("automationbench", "automationbenchPartialScore", "AutomationBench-AA v1.5", "frac", True, "agentic", "automationbench-aa"),
     ("aa3d_elo", "aa3dElo", "AA-3D (Elo)", "elo", True, "coding_visual", "aa-3d"),
+    # --- Ciberseguridad (no está en /models/<slug>: main() lo añade al registro)
+    ("aa_cyber_index", "cyberIndex", "AA Cyber Index", "index", True, "security", "artificial-analysis-cyber-index"),
     # --- Ciencia / razonamiento / investigación
     ("terminal_bench_science", "terminalBenchScience", "Terminal-Bench-Science 0.1", "frac", True, "science", "terminal-bench-science"),
     ("hle_diamond", "hleDiamond", "HLE-Diamond", "frac", True, "reasoning_knowledge", "hle-diamond"),
-    ("hle", "hle", "Humanity's Last Exam", "frac", True, "reasoning_knowledge", "humanitys-last-exam"),
+    ("frontierphysics", "frontierphysics", "FrontierPhysics", "frac", True, "science", "frontierphysics"),
     ("critpt_v2_hard", "critptAgenticHard", "CritPt v2 (Hard Subset)", "frac", True, "science", "critpt-v2"),
-    ("critpt_v1", "critpt", "CritPt (v1)", "frac", True, "science", "critpt"),
     ("mka_climb_wsr", "mkaClimbWsr", "MKA (climb WSR)", "frac", True, "science", "mka"),
-    ("vials", "vialsScore", "VIALS-AA", "frac", True, "science", "vials-aa"),
+    ("vials", "vials", "VIALS-AA", "frac", True, "science", "vials-aa"),
     ("mmmu_pro", "mmmuPro", "MMMU-Pro (multimodal)", "frac", True, "multimodal", "mmmu-pro"),
     # --- Conocimiento / fiabilidad / contexto largo
     ("omniscience_index", "omniscience", "AA-Omniscience v1.1 (index)", "index", True, "knowledge_reliability", "omniscience"),
     ("omniscience_accuracy", "omniscienceAccuracy", "AA-Omniscience accuracy", "frac", True, "knowledge_reliability", "omniscience"),
     ("omniscience_hallucination_rate", "omniscienceHallucinationRate", "AA-Omniscience hallucination rate", "frac", False, "knowledge_reliability", "omniscience"),
-    ("lcr", "lcr", "AA-LCR v1.1 (long context reasoning)", "frac", True, "long_context", "artificial-analysis-long-context-reasoning"),
     ("mlcr", "mlcrOverall", "MLCR-AA (long context)", "frac", True, "long_context", "mlcr-aa"),
     # --- Trabajo del conocimiento / documentos
     ("briefcase_elo", "briefcaseBreakdown.overall.elo", "AA-Briefcase v1.1 (Elo)", "elo", True, "knowledge_work", "aa-briefcase"),
@@ -101,8 +109,9 @@ METRICS = [
     ("gdpval_elo", "gdpval", "GDPval-AA v2.1 (Elo)", "elo", True, "knowledge_work", "gdpval-aa"),
     ("gdpval_elo_lo", "gdpvalInterval.lower", "GDPval-AA Elo lower CI", "elo", True, "knowledge_work", "gdpval-aa"),
     ("gdpval_elo_hi", "gdpvalInterval.upper", "GDPval-AA Elo upper CI", "elo", True, "knowledge_work", "gdpval-aa"),
-    ("gdp_pdf_all_pass", "gdpPdfAllPass", "GDP.pdf (all pass)", "frac", True, "knowledge_work", "gdp-pdf"),
+    ("gdp_pdf_all_pass", "gdpPdfAllPass", "GDP.pdf v1.1 (all pass)", "frac", True, "knowledge_work", "gdp-pdf"),
     ("harvey_lab", "harveyLab", "Harvey LAB-AA v1.1 (legal)", "frac", True, "knowledge_work", "harvey-lab-aa"),
+    ("atlas_finance", "atlasFinance", "ATLAS-Finance-AA", "frac", True, "knowledge_work", "atlas-finance-aa"),
     ("healthbench", "healthbench", "HealthBench", "frac", True, "health", "healthbench"),
     ("healthbench_professional", "healthbenchProfessional", "HealthBench Professional", "frac", True, "health", "healthbench"),
     # --- Coste (Intelligence Index)
@@ -132,16 +141,15 @@ METRICS = [
     ("price_input_1m", "price1mInputTokens", "Precio input (USD/1M)", "usd/1M", False, "price", None),
     ("price_output_1m", "price1mOutputTokens", "Precio output (USD/1M)", "usd/1M", False, "price", None),
     ("price_cache_hit_1m", "cacheHitPrice", "Precio cache hit (USD/1M)", "usd/1M", False, "price", None),
-    ("price_cache_write_1m", "cacheWritePrice", "Precio cache write (USD/1M)", "usd/1M", False, "price", None),
     ("price_blended_3to1", "price1mBlended0To3To1", "Precio blended 3:1 (USD/1M)", "usd/1M", False, "price", None),
     ("context_window", "contextWindowTokens", "Ventana de contexto (tokens)", "tok", True, "spec", None),
     # --- Personalidad/estilo (solo variantes max)
-    ("personality_slop", "personalityBench.indexScores.slop", "PersonalityBench: slop", "index", False, "style", "aa-personalitybench"),
-    ("personality_informativeness", "personalityBench.indexScores.informativeness", "PersonalityBench: informativeness", "index", True, "style", "aa-personalitybench"),
-    ("personality_transparency", "personalityBench.indexScores.transparency", "PersonalityBench: transparency", "index", True, "style", "aa-personalitybench"),
-    ("personality_organization", "personalityBench.indexScores.organization", "PersonalityBench: organization", "index", True, "style", "aa-personalitybench"),
-    ("personality_conviction", "personalityBench.indexScores.conviction", "PersonalityBench: conviction", "index", True, "style", "aa-personalitybench"),
-    ("personality_sycophantic", "personalityBench.scores.sycophantic", "PersonalityBench: sycophantic", "index", False, "style", "aa-personalitybench"),
+    ("personality_slop", "personalitybench.indexScores.slop", "PersonalityBench: slop", "index", False, "style", "aa-personalitybench"),
+    ("personality_informativeness", "personalitybench.indexScores.informativeness", "PersonalityBench: informativeness", "index", True, "style", "aa-personalitybench"),
+    ("personality_transparency", "personalitybench.indexScores.transparency", "PersonalityBench: transparency", "index", True, "style", "aa-personalitybench"),
+    ("personality_organization", "personalitybench.indexScores.organization", "PersonalityBench: organization", "index", True, "style", "aa-personalitybench"),
+    ("personality_conviction", "personalitybench.indexScores.conviction", "PersonalityBench: conviction", "index", True, "style", "aa-personalitybench"),
+    ("personality_sycophantic", "personalitybench.scores.sycophantic", "PersonalityBench: sycophantic", "index", False, "style", "aa-personalitybench"),
 ]
 
 
@@ -158,10 +166,16 @@ def fetch(url, retries=3):
             time.sleep(3)
 
 
-def flight_text(html):
+def fetch_all(urls, workers=4):
+    """Descarga varias páginas a la vez (pocas, para no cargar la web de origen) -> {url: html}."""
+    with ThreadPoolExecutor(workers) as ex:
+        return dict(zip(urls, ex.map(fetch, urls)))
+
+
+def flight_text(page):
     """Concatena los fragmentos self.__next_f.push([1,"..."]) de Next.js."""
     out = []
-    for c in re.findall(r"self\.__next_f\.push\((\[.*?\])\)</script>", html, re.S):
+    for c in re.findall(r"self\.__next_f\.push\((\[.*?\])\)</script>", page, re.S):
         try:
             arr = json.loads(c)
         except json.JSONDecodeError:
@@ -213,33 +227,44 @@ def main():
     DATA.mkdir(exist_ok=True)
     RAW.mkdir(exist_ok=True)
 
-    # 1) Catálogo de evaluaciones
+    # 1) Catálogo de evaluaciones. Desde dic. 2026 /evaluations da nombre y etiquetas, pero no la
+    #    descripción: se toma de la meta description de la página de cada evaluación que usamos.
     print("Descargando catálogo de evaluaciones…")
-    ev_text = flight_text(fetch(f"{BASE}/evaluations"))
+    used = sorted({ev for *_, ev in METRICS if ev})
+    ev_urls = {ev: f"{BASE}/evaluations/{ev}" for ev in used}
+    pages = fetch_all([f"{BASE}/evaluations", *ev_urls.values()])
+    ev_text = flight_text(pages[f"{BASE}/evaluations"])
     catalog = {}
-    for o in enclosing_objects(ev_text, "summary"):
-        if "slug" in o:
-            catalog[o["slug"]] = {
-                "slug": o["slug"], "name": o.get("name"), "summary": o.get("summary"),
-                "url": f"{BASE}/evaluations/{o['slug']}",
-                "skills": o.get("skills"), "knowledge": o.get("knowledge"), "attributes": o.get("attributes"),
+    for o in enclosing_objects(ev_text, "skills"):
+        href = str(o.get("href") or "")
+        if href.startswith("/evaluations/") and o.get("name"):
+            slug = href.rsplit("/", 1)[-1]
+            catalog[slug] = {
+                "slug": slug, "name": o["name"], "summary": None, "url": f"{BASE}{href}",
+                # En algunas filas estas listas son referencias internas de Next.js ("$2f:props…")
+                **{k: o.get(k) if isinstance(o.get(k), list) else None for k in ("skills", "knowledge", "attributes")},
             }
-    domain_indices = [
-        {k: o.get(k) for k in ("name", "shortName", "description")}
-        for o in enclosing_objects(ev_text, "description") if "shortName" in o and "Index" in str(o.get("name"))
-    ]
+    for ev, url in ev_urls.items():
+        m = re.search(r'<meta name="description" content="([^"]*)"', pages[url])
+        desc = html.unescape(m.group(1)) if m else ""
+        desc = re.sub(r"^Compare AI model performance on .*?\. (?=[A-Z0-9])", "", desc)
+        catalog.setdefault(ev, {"slug": ev, "name": ev, "url": url})["summary"] = desc or None
+        if not desc:
+            print(f"  ¡AVISO! sin descripción para la evaluación {ev}", file=sys.stderr)
 
-    # Precio de cache write por modelo (ya no está en /models/<slug>)
-    ii_text = flight_text(fetch(f"{BASE}/evaluations/artificial-analysis-intelligence-index"))
-    cache_write = {o["slug"]: o["cacheWritePrice"] for o in enclosing_objects(ii_text, "cacheWritePrice")
-                   if "slug" in o and o.get("cacheWritePrice") is not None}
+    # Cyber Index: solo la variante normal de cada modelo (no las de acceso especial, "unmitigated")
+    cyber_text = flight_text(pages[ev_urls["artificial-analysis-cyber-index"]])
+    cyber = {o["slug"]: o for o in enclosing_objects(cyber_text, "mitigationStatus")
+             if o.get("mitigationStatus") == "standard" and isinstance(o.get("score"), (int, float))}
+    if not cyber:
+        print("  ¡AVISO! Cyber Index: 0 filas, la página ha cambiado", file=sys.stderr)
 
     # 2) Registros por modelo/effort: la página base de cada familia trae todos sus efforts
     models = []
+    print(f"Descargando {len(FAMILIES)} familias…")
+    fam_pages = fetch_all([f"{BASE}/models/{f}" for f in FAMILIES])
     for fam_slug, (provider, display, family, version, efforts) in FAMILIES.items():
-        print(f"Descargando {fam_slug}…")
-        txt = flight_text(fetch(f"{BASE}/models/{fam_slug}"))
-        time.sleep(1)
+        txt = flight_text(fam_pages[f"{BASE}/models/{fam_slug}"])
         page_recs = enclosing_objects(txt, "intelligenceIndex")
         for effort, suffix in efforts:
             slug = fam_slug + suffix
@@ -248,8 +273,9 @@ def main():
                 print(f"  ¡AVISO! sin registro para {slug}", file=sys.stderr)
                 continue
             rec = max(cands, key=len)
-            if rec.get("cacheWritePrice") is None and fam_slug in cache_write:
-                rec["cacheWritePrice"] = cache_write[fam_slug]
+            if slug in cyber:
+                rec["cyberIndex"] = cyber[slug]["score"]
+                rec["cyberIndexRefusalRate"] = cyber[slug].get("refusalRate")
             (RAW / f"{slug}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False))
             models.append({
                 "slug": slug, "provider": provider, "family": family, "version": version, "effort": effort,
@@ -276,15 +302,16 @@ def main():
                       "usd": "USD", "s": "segundos", "tok": "tokens", "tok/s": "tokens/segundo",
                       "usd/1M": "USD por millón de tokens"},
             "notes": [
-                "El slug base es el effort por defecto: max en Claude y GPT (p.ej. claude-opus-5-5, gpt-6-2-sol), high en Gemini 4 Carbon.",
-                "aa3dElo, code2videoElo y personalityBench solo existen para algunas variantes (sobre todo max).",
+                "El slug base es el effort por defecto en AA: casi siempre max; high en Gemini 4 Carbon y xhigh en Neon, Helium e Hydrogen.",
+                "Los Claude recientes se miden con «Default Fallback»: cuando sus salvaguardas bloquean una petición, responde un modelo anterior.",
+                "aa3dElo y personalitybench solo existen para algunas variantes (sobre todo max).",
                 "time_per_task_s = tokens de salida por tarea / velocidad de salida.",
-                "Desde nov. 2026 AA no publica coste/tiempo por evaluación, coste total de Briefcase, tiempo end-to-end ni las submétricas de Briefcase por effort.",
-                "cacheWritePrice se copia del effort por defecto (página del Intelligence Index) a todos los efforts.",
+                "Muse Wonder Full solo se vende por suscripción y Kimi K3.2 Flash aún no está en la API: no tienen precio, coste por tarea ni velocidad.",
+                "Desde nov. 2026 AA no publica coste/tiempo por evaluación, coste total de Briefcase, tiempo end-to-end ni las submétricas de Briefcase por effort; desde dic. 2026, tampoco el precio de cache write.",
+                "Intelligence Index v5.1 (dic. 2026): FrontierPhysics sustituye a CritPt v2 Hard, AutomationBench-AA pasa a v1.5 y GDP.pdf a v1.1. No es comparable con v5.0.x.",
             ],
         },
         "evaluations": catalog,
-        "domain_indices": domain_indices,
         "metrics": metric_defs,
         "models": [
             {**{k: v for k, v in m.items() if k != "record"},

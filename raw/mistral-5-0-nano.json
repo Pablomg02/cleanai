@@ -1,0 +1,234 @@
+{
+ "id": "50945556-858a-4154-83e5-8a9d0a211eae",
+ "slug": "mistral-5-0-nano",
+ "name": "Mistral 5 Nano (Max)",
+ "shortName": "Mistral 5 Nano (max)",
+ "suffix": "Max",
+ "chartDefaultSelected": false,
+ "chartHighlighted": false,
+ "releaseDate": "2026-12-17",
+ "knowledgeCutoffDate": null,
+ "isReasoning": true,
+ "effort": {
+  "slug": "max",
+  "label": "max",
+  "level": 60
+ },
+ "release": {
+  "slug": "mistral-5-0-nano",
+  "name": "Mistral 5 Nano",
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "high",
+   "label": "high"
+  }
+ },
+ "deprecated": false,
+ "isOpenWeights": true,
+ "openSourceCategorization": "commercial-license",
+ "parameters": 95,
+ "inferenceParametersActiveBillions": 7,
+ "sizeClass": "medium",
+ "contextWindowTokens": 1000000,
+ "licenseName": "Mistral 5 Ecosystem Open Weight License",
+ "licenseUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE",
+ "modelWeightsSourceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+ "microevalsEnabled": false,
+ "intelligenceIndex": 33.2797757887012,
+ "progressIndex": 323.671797609561,
+ "capabilities": {
+  "financeAndAccounting": 48.8838998831114,
+  "strategyAndOps": 52.8882609338072,
+  "legal": 40.8807517887922,
+  "engineering": 37.7020524317078,
+  "economics": 46.16625
+ },
+ "omniscience": 5.5,
+ "omniscienceAccuracy": 0.19666666666666666,
+ "omniscienceHallucinationRate": 0.17634854771784234,
+ "gdpPdfAllPass": 0.456,
+ "gdpval": null,
+ "itBenchSre": null,
+ "tau2": null,
+ "tauBanking": null,
+ "terminalbenchHard": null,
+ "terminalBench21": null,
+ "terminalBench40": null,
+ "terminalBench41": 0.328282828282828,
+ "frontiercode": null,
+ "frontiercode20": 0.281636363636364,
+ "terminalBenchScience": 0.180952380952381,
+ "healthbench": null,
+ "vials": null,
+ "mkaClimbWsr": null,
+ "frontierphysics": 0.028500968279008776,
+ "calendarbench": null,
+ "atlasFinance": null,
+ "tinkerbench": null,
+ "inboxbench": null,
+ "morningbrief": null,
+ "healthbenchProfessional": null,
+ "hleDiamond": 0.246,
+ "critptAgenticHard": 0.4,
+ "scicode": null,
+ "lcr": null,
+ "ifbench": null,
+ "hle": null,
+ "gpqa": null,
+ "critpt": null,
+ "apexAgents": null,
+ "mmmuPro": 0.784393063583815,
+ "livecodebench": null,
+ "aime25": null,
+ "analystAgent": null,
+ "automationbenchPartialScore": 0.7520115452348459,
+ "price1mInputTokens": 0.105,
+ "price1mOutputTokens": 0.3,
+ "cacheHitPrice": 0.0125,
+ "cacheHitDiscountPercent": 0.8809523809523809,
+ "pricePer1k1mpImages": null,
+ "price1mBlended0To3To1": 0.15375,
+ "price1mBlended7To2To1": 0.05974999999999999,
+ "price1mBlended0To1To1": 0.20249999999999999,
+ "price1mBlended100To1To1": 0.01622549019607843,
+ "price1mBlended0To100To1": 0.10693069306930694,
+ "intelligenceIndexTimePerTask": 447.6228872063136,
+ "intelligenceIndexCost": {
+  "total": 354.839895270996,
+  "input": 312.037299270996,
+  "nonCacheInput": 0.09547639499999999,
+  "cacheRead": 235.38382729446,
+  "cacheWrite": 76.55799558153599,
+  "output": 42.80259600000001,
+  "reasoning": 33.9226734,
+  "answer": 8.879922599999999
+ },
+ "intelligenceIndexCostPerTask": {
+  "cost": {
+   "total": 0.57690051821272,
+   "input": 0.5359220775472144,
+   "nonCacheInput": 7.50243375e-06,
+   "cacheRead": 0.4072077996967467,
+   "cacheWrite": 0.12870677541671774,
+   "output": 0.04097844066550561,
+   "reasoning": 0.02654831450015651,
+   "answer": 0.014430126165349094
+  },
+  "evaluations": [
+   {
+    "slug": "aa-briefcase",
+    "weightedCostPerTask": 0.11195867688575273
+   },
+   {
+    "slug": "automationbench-aa",
+    "weightedCostPerTask": 0.00232950054892525
+   },
+   {
+    "slug": "terminalbench-4-1",
+    "weightedCostPerTask": 0.07534507618231666
+   },
+   {
+    "slug": "frontiercode-2-0",
+    "weightedCostPerTask": 0.05809926064176306
+   },
+   {
+    "slug": "omniscience",
+    "weightedCostPerTask": 0.00014255464574999997
+   },
+   {
+    "slug": "gdp-pdf",
+    "weightedCostPerTask": 0.001952739725182001
+   },
+   {
+    "slug": "hle-diamond",
+    "weightedCostPerTask": 0.001525231848
+   },
+   {
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 0.10190659221359348
+   },
+   {
+    "slug": "terminal-bench-science",
+    "weightedCostPerTask": 0.2236408855214369
+   }
+  ]
+ },
+ "canonicalIntelligenceIndexTokenCount": {
+  "input": 19560739250,
+  "output": 142675320,
+  "answer": 29599742,
+  "reasoning": 113075578
+ },
+ "intelligenceIndexOutputTokensPerTask": {
+  "reasoning": 88494.38166718838,
+  "answer": 48100.420551163654,
+  "output": 136594.80221835204
+ },
+ "intelligenceIndexInputTokensPerTask": 33802474.24098229,
+ "openness": {
+  "opennessIndex": 44.44444444444444,
+  "modelAvailability": 5,
+  "transparencyMethodology": 3,
+  "transparencyPostTrainingData": 0,
+  "transparencyPreTrainingData": 0
+ },
+ "briefcaseBreakdown": {
+  "overall": {
+   "elo": 1590.17,
+   "lower95ci": 1580.26,
+   "upper95ci": 1601.04
+  }
+ },
+ "headline": {
+  "outputSpeed": 305.155983133173,
+  "timeToFirstToken": 0.998071616093331,
+  "timeToFirstAnswerToken": 23.9810499812283
+ },
+ "multiTurn": {
+  "timeToFirstToken": 0.694761483519986
+ },
+ "workloads": {
+  "1k": {
+   "timeToFirstToken": 0.48192105052779
+  },
+  "10k": {
+   "timeToFirstToken": 0.686842138472258
+  },
+  "100k": {
+   "timeToFirstToken": 2.73538205699998
+  }
+ },
+ "performanceDataSource": {
+  "type": "firstParty",
+  "providerName": "Mistral"
+ },
+ "priceDataSource": {
+  "type": "firstParty",
+  "providerName": "Mistral"
+ },
+ "creator": {
+  "id": "b5c0639a-cc9c-443b-a07e-bae6b7088933",
+  "slug": "mistral",
+  "name": "Mistral",
+  "logo": "/img/logos/mistral.svg",
+  "color": "#f32e02",
+  "country": "fr"
+ },
+ "hosts": [
+  {
+   "slug": "mistral",
+   "name": "Mistral",
+   "logo": "/img/logos/mistral.svg"
+  }
+ ],
+ "inputModalityText": true,
+ "inputModalityImage": true,
+ "inputModalitySpeech": false,
+ "inputModalityVideo": false,
+ "outputModalityText": true,
+ "outputModalityImage": false,
+ "outputModalitySpeech": false,
+ "outputModalityVideo": false,
+ "cyberIndex": 64.3725956176122,
+ "cyberIndexRefusalRate": 0
+}

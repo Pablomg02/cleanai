@@ -17,7 +17,11 @@
  "release": {
   "slug": "claude-fable-5-2",
   "name": "Claude Fable 5.2",
-  "deprecatedTo": null
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "high",
+   "label": "high"
+  }
  },
  "deprecated": false,
  "isOpenWeights": false,
@@ -30,23 +34,24 @@
  "licenseUrl": null,
  "modelWeightsSourceUrl": null,
  "microevalsEnabled": false,
- "intelligenceIndex": 61.8218785440284,
+ "intelligenceIndex": 58.0533971742478,
+ "progressIndex": 360.569306709255,
  "capabilities": {
-  "financeAndAccounting": 62.6859144738353,
-  "strategyAndOps": 63.7536987105205,
-  "legal": 60.294250056745,
-  "engineering": 69.6450651515152,
-  "economics": 62.7482666666667
+  "financeAndAccounting": 63.4092335703419,
+  "strategyAndOps": 63.6514933434904,
+  "legal": 62.0016863088188,
+  "engineering": 65.0140078212573,
+  "economics": 65.7182666666667
  },
  "omniscience": 64.03333333333333,
  "omniscienceAccuracy": 0.7723333333333333,
  "omniscienceHallucinationRate": 0.5797950219619327,
  "harveyLab": 0.047222222222222214,
- "gdpPdfAllPass": 0.218,
- "gdpval": 1718.3,
+ "gdpPdfAllPass": 0.416,
+ "gdpval": 1718.94,
  "gdpvalInterval": {
-  "lower": 1696.85,
-  "upper": 1739.75
+  "lower": 1699.05,
+  "upper": 1738.83
  },
  "itBenchSre": null,
  "tau2": null,
@@ -54,12 +59,19 @@
  "terminalbenchHard": null,
  "terminalBench21": null,
  "terminalBench40": 0.595959595959596,
- "frontierCode": 0.559141,
- "frontierCode20": 0.491275757575758,
+ "terminalBench41": 0.601010101010101,
+ "frontiercode": 0.559141,
+ "frontiercode20": 0.491275757575758,
  "terminalBenchScience": 0.7,
  "healthbench": 0.5984600523116199,
- "vialsScore": null,
+ "vials": null,
  "mkaClimbWsr": null,
+ "frontierphysics": 0.26310638818633597,
+ "calendarbench": 0.846153846153846,
+ "atlasFinance": null,
+ "tinkerbench": null,
+ "inboxbench": 0.266666666666667,
+ "morningbrief": null,
  "healthbenchProfessional": 0.6762952672242871,
  "hleDiamond": 0.738,
  "critptAgenticHard": 0.73,
@@ -74,7 +86,7 @@
  "livecodebench": null,
  "aime25": null,
  "analystAgent": null,
- "automationBenchPartialScore": 0.7135975994544773,
+ "automationbenchPartialScore": 0.6855875390246724,
  "price1mInputTokens": 8,
  "price1mOutputTokens": 40,
  "cacheHitPrice": 0.2,
@@ -85,27 +97,27 @@
  "price1mBlended0To1To1": 24,
  "price1mBlended100To1To1": 0.6666666666666666,
  "price1mBlended0To100To1": 8.316831683168317,
- "intelligenceIndexTimePerTask": 892.9467294348401,
+ "intelligenceIndexTimePerTask": 1124.0146910353058,
  "intelligenceIndexCost": {
-  "total": 7105.770618708859,
-  "input": 3709.747221505208,
-  "nonCacheInput": 149.96332809509798,
-  "cacheRead": 1567.9180004504046,
-  "cacheWrite": 1991.8658929597054,
-  "output": 3396.0233972036503,
-  "reasoning": 1981.05315639424,
-  "answer": 1414.9702408094101
+  "total": 7218.597213894817,
+  "input": 3764.650412982337,
+  "nonCacheInput": 9.53385820354,
+  "cacheRead": 1789.8382692452708,
+  "cacheWrite": 1965.2782855335272,
+  "output": 3453.9468009124803,
+  "reasoning": 2107.7717051275,
+  "answer": 1346.1750957849802
  },
  "intelligenceIndexCostPerTask": {
   "cost": {
-   "total": 9.078414777860381,
-   "input": 5.190098815448977,
-   "nonCacheInput": 0.07112227306398805,
-   "cacheRead": 2.596983633522906,
-   "cacheWrite": 2.5219929088620816,
-   "output": 3.8883159624114056,
-   "reasoning": 2.3148246519898654,
-   "answer": 1.5734913104215404
+   "total": 11.003059116911079,
+   "input": 6.163608370783374,
+   "nonCacheInput": 0.00075144597186205,
+   "cacheRead": 3.0729530684005937,
+   "cacheWrite": 3.089903856410918,
+   "output": 4.839450746127705,
+   "reasoning": 2.745307995159399,
+   "answer": 2.094142750968307
   },
   "evaluations": [
    {
@@ -114,11 +126,11 @@
    },
    {
     "slug": "automationbench-aa",
-    "weightedCostPerTask": 0.08456010438232674
+    "weightedCostPerTask": 0.1215289583081908
    },
    {
-    "slug": "terminalbench-4-0",
-    "weightedCostPerTask": 1.3468788577499402
+    "slug": "terminalbench-4-1",
+    "weightedCostPerTask": 1.3468788577499398
    },
    {
     "slug": "frontiercode-2-0",
@@ -130,15 +142,15 @@
    },
    {
     "slug": "gdp-pdf",
-    "weightedCostPerTask": 0.08221409868674348
+    "weightedCostPerTask": 0.0436006790342918
    },
    {
     "slug": "hle-diamond",
     "weightedCostPerTask": 0.046448924800000006
    },
    {
-    "slug": "critpt-v2-hard",
-    "weightedCostPerTask": 0.1049383457348336
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 2.031227250512118
    },
    {
     "slug": "terminal-bench-science",
@@ -147,40 +159,41 @@
   ]
  },
  "canonicalIntelligenceIndexTokenCount": {
-  "input": 7889171833,
-  "output": 85274482,
-  "answer": 35522478,
-  "reasoning": 49752004
+  "input": 8973165646,
+  "output": 86728149,
+  "answer": 33805628,
+  "reasoning": 52922521
  },
  "intelligenceIndexOutputTokensPerTask": {
-  "reasoning": 58240.62807764298,
-  "answer": 39600.37631626577,
-  "output": 97841.00439390875
+  "reasoning": 69003.9874683076,
+  "answer": 52618.174694246496,
+  "output": 121622.1621625541
  },
+ "intelligenceIndexInputTokensPerTask": 15369063.473400816,
  "briefcaseBreakdown": {
   "overall": {
-   "elo": 1677.08,
-   "lower95ci": 1667.68,
-   "upper95ci": 1688.98
+   "elo": 1671.78,
+   "lower95ci": 1662.58,
+   "upper95ci": 1681.4
   }
  },
  "headline": {
-  "outputSpeed": 109.570930906297,
-  "timeToFirstToken": 23.5821194302857,
-  "timeToFirstAnswerToken": 23.5821194302857
+  "outputSpeed": 108.203356355183,
+  "timeToFirstToken": 23.0760988718093,
+  "timeToFirstAnswerToken": 23.0760988718093
  },
  "multiTurn": {
-  "timeToFirstToken": 20.3227808990436
+  "timeToFirstToken": 15.1839436460446
  },
  "workloads": {
   "1k": {
-   "timeToFirstToken": 10.5628728268055
+   "timeToFirstToken": 14.5575295813611
   },
   "10k": {
-   "timeToFirstToken": 29.1746406580278
+   "timeToFirstToken": 32.044193745111
   },
   "100k": {
-   "timeToFirstToken": 40.78686039975
+   "timeToFirstToken": 46.30303896625
   }
  },
  "performanceDataSource": {
@@ -213,6 +226,5 @@
  "outputModalityText": true,
  "outputModalityImage": false,
  "outputModalitySpeech": false,
- "outputModalityVideo": false,
- "cacheWritePrice": 10
+ "outputModalityVideo": false
 }

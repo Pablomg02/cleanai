@@ -1,0 +1,333 @@
+{
+ "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+ "slug": "claude-sonnet-5-6",
+ "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+ "shortName": "Claude Sonnet 5.6 (max)",
+ "suffix": "Max, Default Fallback",
+ "chartDefaultSelected": true,
+ "chartHighlighted": false,
+ "releaseDate": "2026-12-21",
+ "knowledgeCutoffDate": null,
+ "isReasoning": true,
+ "effort": {
+  "slug": "max",
+  "label": "max",
+  "level": 60
+ },
+ "release": {
+  "slug": "claude-sonnet-5-6",
+  "name": "Claude Sonnet 5.6",
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "medium",
+   "label": "medium"
+  }
+ },
+ "deprecated": false,
+ "isOpenWeights": false,
+ "openSourceCategorization": "proprietary",
+ "parameters": null,
+ "inferenceParametersActiveBillions": null,
+ "sizeClass": "large",
+ "contextWindowTokens": 1000000,
+ "licenseName": null,
+ "licenseUrl": null,
+ "modelWeightsSourceUrl": null,
+ "microevalsEnabled": false,
+ "intelligenceIndex": 59.1400012794192,
+ "progressIndex": 358.473910383322,
+ "capabilities": {
+  "financeAndAccounting": 66.5294938523639,
+  "strategyAndOps": 68.4809324275443,
+  "legal": 63.8705109165338,
+  "healthcareAndMedical": 63.4313629434317,
+  "engineering": 63.3712061866552,
+  "economics": 63.9964
+ },
+ "omniscience": 61.766666666666666,
+ "omniscienceAccuracy": 0.716,
+ "omniscienceHallucinationRate": 0.34624413145539906,
+ "mlcrOverall": 0.477777777777778,
+ "harveyLab": 0.06388888888888888,
+ "gdpPdfAllPass": 0.392,
+ "gdpval": 1804.27,
+ "gdpvalInterval": {
+  "lower": 1780.53,
+  "upper": 1828.01
+ },
+ "itBenchSre": null,
+ "tau2": null,
+ "tauBanking": null,
+ "terminalbenchHard": null,
+ "terminalBench21": null,
+ "terminalBench40": null,
+ "terminalBench41": 0.626262626262626,
+ "frontiercode": null,
+ "frontiercode20": 0.488541161616162,
+ "terminalBenchScience": 0.704761904761905,
+ "healthbench": 0.6268517453101602,
+ "vials": null,
+ "mkaClimbWsr": 0.5351733993179714,
+ "frontierphysics": 0.26018587299452023,
+ "calendarbench": null,
+ "atlasFinance": 0.2866666666666667,
+ "tinkerbench": null,
+ "inboxbench": 0.333333333333333,
+ "morningbrief": null,
+ "healthbenchProfessional": 0.7358611080983389,
+ "hleDiamond": 0.657,
+ "critptAgenticHard": 0.66,
+ "scicode": null,
+ "lcr": null,
+ "ifbench": null,
+ "hle": null,
+ "gpqa": null,
+ "critpt": null,
+ "apexAgents": null,
+ "mmmuPro": null,
+ "livecodebench": null,
+ "aime25": null,
+ "analystAgent": null,
+ "automationbenchPartialScore": 0.8342981896907444,
+ "price1mInputTokens": 2,
+ "price1mOutputTokens": 10,
+ "cacheHitPrice": 0.1,
+ "cacheHitDiscountPercent": 0.95,
+ "pricePer1k1mpImages": null,
+ "price1mBlended0To3To1": 4,
+ "price1mBlended7To2To1": 1.47,
+ "price1mBlended0To1To1": 6,
+ "price1mBlended100To1To1": 0.21568627450980393,
+ "price1mBlended0To100To1": 2.0792079207920793,
+ "intelligenceIndexTimePerTask": 1309.4347579203531,
+ "intelligenceIndexCost": {
+  "total": 4953.5822102687,
+  "input": 3368.8371202686994,
+  "nonCacheInput": 2.27054,
+  "cacheRead": 2159.878153105792,
+  "cacheWrite": 1206.6884271629076,
+  "output": 1584.7450900000001,
+  "reasoning": 1077.0539099999999,
+  "answer": 507.6911800000001
+ },
+ "intelligenceIndexCostPerTask": {
+  "cost": {
+   "total": 7.886194832494178,
+   "input": 5.675213799658144,
+   "nonCacheInput": 0.0001753872,
+   "cacheRead": 3.707600720649574,
+   "cacheWrite": 1.9674376918085699,
+   "output": 2.210981032836034,
+   "reasoning": 1.3801639725753505,
+   "answer": 0.8308170602606837
+  },
+  "evaluations": [
+   {
+    "slug": "aa-briefcase",
+    "weightedCostPerTask": 2.4834371726447375
+   },
+   {
+    "slug": "automationbench-aa",
+    "weightedCostPerTask": 0.042636366877715375
+   },
+   {
+    "slug": "terminalbench-4-1",
+    "weightedCostPerTask": 0.7219341599960746
+   },
+   {
+    "slug": "frontiercode-2-0",
+    "weightedCostPerTask": 0.7836636043163763
+   },
+   {
+    "slug": "omniscience",
+    "weightedCostPerTask": 0.0024369732999999995
+   },
+   {
+    "slug": "gdp-pdf",
+    "weightedCostPerTask": 0.030313450364355187
+   },
+   {
+    "slug": "hle-diamond",
+    "weightedCostPerTask": 0.018354932400000003
+   },
+   {
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 1.7431725664638753
+   },
+   {
+    "slug": "terminal-bench-science",
+    "weightedCostPerTask": 2.0602456061310446
+   }
+  ]
+ },
+ "canonicalIntelligenceIndexTokenCount": {
+  "input": 21670012085,
+  "output": 158474509,
+  "answer": 50769118,
+  "reasoning": 107705391
+ },
+ "intelligenceIndexOutputTokensPerTask": {
+  "reasoning": 138016.39725753505,
+  "answer": 83081.70602606836,
+  "output": 221098.1032836034
+ },
+ "intelligenceIndexInputTokensPerTask": 37185246.61219968,
+ "briefcaseBreakdown": {
+  "overall": {
+   "elo": 1731.48,
+   "lower95ci": 1720.12,
+   "upper95ci": 1743.64
+  }
+ },
+ "personalitybench": {
+  "scores": {
+   "lexicallyVaried": 1483.57,
+   "eloquent": 1513.63,
+   "literate": 945.95,
+   "naturalSounding": 1542.23,
+   "metaphorical": 1352.11,
+   "structured": 876.9,
+   "scannable": 1168.79,
+   "summarizesBottomLine": 800.03,
+   "answerFirst": 1052.62,
+   "informationDense": 1495.56,
+   "evidenceBased": 1119.93,
+   "resourceSpecific": 1272.91,
+   "providesActionableGuidance": 1020.73,
+   "pragmatic": 1312.14,
+   "truthful": 932.55,
+   "admitsUncertainty": 911.69,
+   "disclaimsWithAssumptions": 920.86,
+   "flagsNuances": 1042.27,
+   "sycophantic": 869.79,
+   "friendly": 1112.15,
+   "humorous": 1358.23,
+   "sincere": 1633.18,
+   "emotionallyIntelligent": 1272.57,
+   "direct": 1048.71,
+   "confident": 1131.61,
+   "opinionated": 1292.92,
+   "constructivelyPushesBack": 1202.01,
+   "creative": 1524.45,
+   "openEnded": 1053.79,
+   "slop": 636.15
+  },
+  "indexScores": {
+   "expressiveness": 90.10000000000001,
+   "organization": 62.6,
+   "informativeness": 69.2,
+   "transparency": 90.10000000000001,
+   "warmth": 95.60000000000001,
+   "conviction": 90.10000000000001,
+   "imagination": 94.5,
+   "slop": 14.2
+  },
+  "indexIntervals": {
+   "expressiveness": {
+    "lower": 88,
+    "upper": 94
+   },
+   "organization": {
+    "lower": 48,
+    "upper": 73
+   },
+   "informativeness": {
+    "lower": 65,
+    "upper": 73
+   },
+   "transparency": {
+    "lower": 82,
+    "upper": 96
+   },
+   "warmth": {
+    "lower": 91,
+    "upper": 98
+   },
+   "conviction": {
+    "lower": 85,
+    "upper": 94
+   },
+   "imagination": {
+    "lower": 94,
+    "upper": 99
+   },
+   "slop": {
+    "lower": 12,
+    "upper": 15
+   }
+  }
+ },
+ "personalitybenchMeans": {
+  "charCount": 1919.04777777778,
+  "wordCount": 319.732222222222,
+  "sentenceCount": 22.9888888888889,
+  "paragraphCount": 6.74555555555556,
+  "avgSentenceLength": 14.6523584036867,
+  "listCount": 1.40111111111111,
+  "headingCount": 0.653333333333333,
+  "tableCount": 0.0966666666666667,
+  "emDashCount": 0,
+  "contractionCount": 8.30444444444444,
+  "exclamationCount": 0.0622222222222222,
+  "questionCount": 2.06333333333333,
+  "parentheticalCount": 1.93222222222222,
+  "quoteCount": 5.01111111111111,
+  "colonCount": 3.36666666666667,
+  "ellipsisCount": 0.0444444444444444,
+  "boldCount": 5.69555555555556,
+  "italicsCount": 1.14222222222222,
+  "emojiCount": 0.00333333333333333,
+  "acronymCount": 1.37888888888889,
+  "endsWithQuestion": 0.192222222222222
+ },
+ "headline": {
+  "outputSpeed": 168.850033914444,
+  "timeToFirstToken": 147.7727271044,
+  "timeToFirstAnswerToken": 147.7727271044
+ },
+ "multiTurn": {
+  "timeToFirstToken": 31.3585049343827
+ },
+ "workloads": {
+  "1k": {
+   "timeToFirstToken": 114.7143625945
+  },
+  "10k": {
+   "timeToFirstToken": 195.61463223175
+  },
+  "100k": {
+   "timeToFirstToken": 482.231852997
+  }
+ },
+ "performanceDataSource": {
+  "type": "firstParty",
+  "providerName": "Anthropic"
+ },
+ "priceDataSource": {
+  "type": "firstParty",
+  "providerName": "Anthropic"
+ },
+ "creator": {
+  "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "logo": "/img/logos/anthropic.svg",
+  "color": "#cc785c",
+  "country": "us"
+ },
+ "hosts": [
+  {
+   "slug": "anthropic",
+   "name": "Anthropic",
+   "logo": "/img/logos/anthropic.svg"
+  }
+ ],
+ "inputModalityText": true,
+ "inputModalityImage": true,
+ "inputModalitySpeech": false,
+ "inputModalityVideo": false,
+ "outputModalityText": true,
+ "outputModalityImage": false,
+ "outputModalitySpeech": false,
+ "outputModalityVideo": false
+}

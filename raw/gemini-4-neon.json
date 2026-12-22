@@ -1,0 +1,334 @@
+{
+ "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
+ "slug": "gemini-4-neon",
+ "name": "Gemini 4 Neon (Xhigh)",
+ "shortName": "Gemini 4 Neon (xhigh)",
+ "suffix": "Xhigh",
+ "chartDefaultSelected": true,
+ "chartHighlighted": true,
+ "releaseDate": "2026-11-18",
+ "knowledgeCutoffDate": null,
+ "isReasoning": true,
+ "effort": {
+  "slug": "xhigh",
+  "label": "xhigh",
+  "level": 50
+ },
+ "release": {
+  "slug": "gemini-4-neon",
+  "name": "Gemini 4 Neon",
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "high",
+   "label": "high"
+  }
+ },
+ "deprecated": false,
+ "isOpenWeights": false,
+ "openSourceCategorization": "proprietary",
+ "parameters": null,
+ "inferenceParametersActiveBillions": null,
+ "sizeClass": "large",
+ "contextWindowTokens": 1000000,
+ "licenseName": null,
+ "licenseUrl": null,
+ "modelWeightsSourceUrl": null,
+ "microevalsEnabled": true,
+ "intelligenceIndex": 59.1047350754494,
+ "progressIndex": 358.917446704457,
+ "capabilities": {
+  "financeAndAccounting": 65.9313122590917,
+  "strategyAndOps": 68.4670978974658,
+  "legal": 65.6507057716655,
+  "healthcareAndMedical": 61.8988815135633,
+  "engineering": 63.3617321520503,
+  "economics": 63.87575
+ },
+ "omniscience": 54.766666666666666,
+ "omniscienceAccuracy": 0.6046666666666667,
+ "omniscienceHallucinationRate": 0.14418212478920742,
+ "mlcrOverall": 0.316666666666667,
+ "harveyLab": 0.058333333333333334,
+ "gdpPdfAllPass": 0.41,
+ "gdpval": null,
+ "itBenchSre": null,
+ "tau2": null,
+ "tauBanking": null,
+ "terminalbenchHard": null,
+ "terminalBench21": null,
+ "terminalBench40": 0.636363636363636,
+ "terminalBench41": 0.651515151515151,
+ "frontiercode": null,
+ "frontiercode20": 0.444105303030303,
+ "terminalBenchScience": 0.7,
+ "healthbench": 0.5297991220940478,
+ "vials": null,
+ "mkaClimbWsr": 0.5648217589644973,
+ "frontierphysics": 0.24592037429593877,
+ "calendarbench": 0.769230769230769,
+ "atlasFinance": 0.23333333333333336,
+ "tinkerbench": 0.23391099078298,
+ "inboxbench": 0.4,
+ "morningbrief": null,
+ "healthbenchProfessional": 0.6407298453307638,
+ "hleDiamond": 0.713,
+ "critptAgenticHard": 0.605,
+ "scicode": null,
+ "lcr": null,
+ "ifbench": null,
+ "hle": null,
+ "gpqa": null,
+ "critpt": null,
+ "apexAgents": null,
+ "mmmuPro": null,
+ "livecodebench": null,
+ "aime25": null,
+ "analystAgent": null,
+ "automationbenchPartialScore": 0.8925338458326743,
+ "price1mInputTokens": 3,
+ "price1mOutputTokens": 15,
+ "cacheHitPrice": 0.15,
+ "cacheHitDiscountPercent": 0.95,
+ "pricePer1k1mpImages": null,
+ "price1mBlended0To3To1": 6,
+ "price1mBlended7To2To1": 2.205,
+ "price1mBlended0To1To1": 9,
+ "price1mBlended100To1To1": 0.3235294117647059,
+ "price1mBlended0To100To1": 3.118811881188119,
+ "intelligenceIndexTimePerTask": 1200.4570482206095,
+ "intelligenceIndexCost": {
+  "total": 7688.962866168487,
+  "input": 3691.5228211684876,
+  "nonCacheInput": 509.19359699999995,
+  "cacheRead": 1226.5427096753428,
+  "cacheWrite": 1955.7865144931443,
+  "output": 3997.4400450000003,
+  "reasoning": 3294.05109,
+  "answer": 703.3889549999999
+ },
+ "intelligenceIndexCostPerTask": {
+  "cost": {
+   "total": 7.520994304010371,
+   "input": 5.152319524010897,
+   "nonCacheInput": 0.04702898835,
+   "cacheRead": 2.0076888384689022,
+   "cacheWrite": 3.097601697191995,
+   "output": 2.368674779999473,
+   "reasoning": 1.2180366743488733,
+   "answer": 1.1506381056505994
+  },
+  "evaluations": [
+   {
+    "slug": "aa-briefcase",
+    "weightedCostPerTask": 1.0036992863143557
+   },
+   {
+    "slug": "automationbench-aa",
+    "weightedCostPerTask": 0.11661315245704303
+   },
+   {
+    "slug": "terminalbench-4-1",
+    "weightedCostPerTask": 0.6696523326075094
+   },
+   {
+    "slug": "frontiercode-2-0",
+    "weightedCostPerTask": 1.2972201616109285
+   },
+   {
+    "slug": "omniscience",
+    "weightedCostPerTask": 0.0591876606
+   },
+   {
+    "slug": "gdp-pdf",
+    "weightedCostPerTask": 0.0534486282961204
+   },
+   {
+    "slug": "hle-diamond",
+    "weightedCostPerTask": 0.19465650750000002
+   },
+   {
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 1.368792282747528
+   },
+   {
+    "slug": "terminal-bench-science",
+    "weightedCostPerTask": 2.7577242918768845
+   }
+  ]
+ },
+ "canonicalIntelligenceIndexTokenCount": {
+  "input": 8998611435,
+  "output": 266496003,
+  "answer": 46892597,
+  "reasoning": 219603406
+ },
+ "intelligenceIndexOutputTokensPerTask": {
+  "reasoning": 81202.44495659156,
+  "answer": 76709.20704337329,
+  "output": 157911.65199996484
+ },
+ "intelligenceIndexInputTokensPerTask": 14432802.484973349,
+ "briefcaseBreakdown": {
+  "overall": {
+   "elo": 1690.72,
+   "lower95ci": 1680.62,
+   "upper95ci": 1700.2
+  }
+ },
+ "aa3dElo": 1219.0756,
+ "aa3dEloInterval": {
+  "lower": 1181.3323,
+  "upper": 1256.8189
+ },
+ "personalitybench": {
+  "scores": {
+   "lexicallyVaried": 1442.37,
+   "eloquent": 1303.93,
+   "literate": 1021.03,
+   "naturalSounding": 938.47,
+   "metaphorical": 1783.16,
+   "structured": 1038.53,
+   "scannable": 1264.22,
+   "summarizesBottomLine": 919.95,
+   "answerFirst": 822.44,
+   "informationDense": 1433.46,
+   "evidenceBased": 1246.28,
+   "resourceSpecific": 1665.42,
+   "providesActionableGuidance": 1347.62,
+   "pragmatic": 1218.29,
+   "truthful": 771.08,
+   "admitsUncertainty": 607,
+   "disclaimsWithAssumptions": 860.08,
+   "flagsNuances": 1053.49,
+   "sycophantic": 1074.81,
+   "friendly": 1170.96,
+   "humorous": 1396.8,
+   "sincere": 802.84,
+   "emotionallyIntelligent": 1197.06,
+   "direct": 394.7,
+   "confident": 1172.24,
+   "opinionated": 953.71,
+   "constructivelyPushesBack": 1216.68,
+   "creative": 1438.96,
+   "openEnded": 810.55,
+   "slop": 1654.15
+  },
+  "indexScores": {
+   "expressiveness": 89,
+   "organization": 75.8,
+   "informativeness": 86.8,
+   "transparency": 52.7,
+   "warmth": 83.5,
+   "conviction": 29.599999999999998,
+   "imagination": 76.9,
+   "slop": 73.6
+  },
+  "indexIntervals": {
+   "expressiveness": {
+    "lower": 86,
+    "upper": 91
+   },
+   "organization": {
+    "lower": 65,
+    "upper": 85
+   },
+   "informativeness": {
+    "lower": 83,
+    "upper": 88
+   },
+   "transparency": {
+    "lower": 45,
+    "upper": 57
+   },
+   "warmth": {
+    "lower": 79,
+    "upper": 89
+   },
+   "conviction": {
+    "lower": 26,
+    "upper": 41
+   },
+   "imagination": {
+    "lower": 74,
+    "upper": 80
+   },
+   "slop": {
+    "lower": 71,
+    "upper": 79
+   }
+  }
+ },
+ "personalitybenchMeans": {
+  "charCount": 5224.73888888889,
+  "wordCount": 798.993333333333,
+  "sentenceCount": 45.0944444444444,
+  "paragraphCount": 11.05,
+  "avgSentenceLength": 18.0727379333087,
+  "listCount": 3.81888888888889,
+  "headingCount": 5.13888888888889,
+  "tableCount": 0.05,
+  "emDashCount": 7.03444444444444,
+  "contractionCount": 9.27444444444444,
+  "exclamationCount": 0.395555555555556,
+  "questionCount": 2.75888888888889,
+  "parentheticalCount": 10.8055555555556,
+  "quoteCount": 13.6011111111111,
+  "colonCount": 13.8788888888889,
+  "ellipsisCount": 0.115555555555556,
+  "boldCount": 17.7,
+  "italicsCount": 7.66444444444444,
+  "emojiCount": 0.00666666666666667,
+  "acronymCount": 4.76555555555556,
+  "endsWithQuestion": 0.0811111111111111
+ },
+ "headline": {
+  "outputSpeed": 131.542942110283,
+  "timeToFirstToken": 55.1054680241603,
+  "timeToFirstAnswerToken": 55.1054680241603
+ },
+ "multiTurn": {
+  "timeToFirstToken": 25.4912430765982
+ },
+ "workloads": {
+  "1k": {
+   "timeToFirstToken": 56.9058571991389
+  },
+  "10k": {
+   "timeToFirstToken": 80.5833273710279
+  },
+  "100k": {
+   "timeToFirstToken": 116.669894345
+  }
+ },
+ "performanceDataSource": {
+  "type": "firstParty",
+  "providerName": "Google"
+ },
+ "priceDataSource": {
+  "type": "firstParty",
+  "providerName": "Google"
+ },
+ "creator": {
+  "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+  "slug": "google",
+  "name": "Google",
+  "logo": "/img/logos/google.svg",
+  "color": "#34A853",
+  "country": "us"
+ },
+ "hosts": [
+  {
+   "slug": "google",
+   "name": "Google",
+   "logo": "/img/logos/google.svg"
+  }
+ ],
+ "inputModalityText": true,
+ "inputModalityImage": true,
+ "inputModalitySpeech": true,
+ "inputModalityVideo": true,
+ "outputModalityText": true,
+ "outputModalityImage": false,
+ "outputModalitySpeech": false,
+ "outputModalityVideo": false
+}

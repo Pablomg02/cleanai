@@ -31,7 +31,9 @@ ROOT = F.ROOT
 DATA = F.DATA
 SNAP = DATA / ".snapshot" / "aa_models.json"
 EXT = DATA / "external_benchmarks.json"
-PROVIDERS = {"Anthropic", "OpenAI", "Google"}
+# Empresas seguidas y su slug en https://artificialanalysis.ai/models/creators/<slug>
+PROVIDERS = {"Anthropic": "anthropic", "OpenAI": "openai", "Google": "google",
+             "Meta": "meta", "Kimi": "kimi", "Mistral": "mistral"}
 # Palabras para reconocer en fuentes externas las filas de las familias del dataset
 FAMILY_PATTERNS = {
     slug: re.compile(re.escape(display).replace(r"\ ", r"[\s_.-]*").replace(r"\.", r"[\s_.-]*"), re.I)
@@ -73,38 +75,50 @@ def cmd_snapshot():
 
 # --------------------------------------------------------------------------- discover
 def cmd_discover():
-    print("## Artificial Analysis: modelos por defecto de", ", ".join(sorted(PROVIDERS)))
-    txt = F.flight_text(F.fetch(f"{F.BASE}/models"))
-    listed = {}
-    for o in F.enclosing_objects(txt, "isReasoning"):
-        if "slug" in o:
-            listed[o["slug"]] = o
+    print("## Artificial Analysis: modelos con Intelligence Index de", ", ".join(PROVIDERS))
+    # /models solo lista unos pocos modelos destacados; /models/creators/<empresa> los trae todos
+    urls = {prov: f"{F.BASE}/models/creators/{c}" for prov, c in PROVIDERS.items()}
+    fam_urls = {base: f"{F.BASE}/models/{base}" for base in F.FAMILIES}
+    pages = F.fetch_all([*urls.values(), *fam_urls.values()])
     tracked = set(F.FAMILIES)
-    new = []
-    for slug, o in sorted(listed.items(), key=lambda kv: kv[1].get("releaseDate") or "", reverse=True):
-        creator = (o.get("creator") or o.get("modelCreator") or {}).get("name")
-        if creator not in PROVIDERS:
-            continue
-        mark = "seguido" if slug in tracked else "NO SEGUIDO"
-        if slug not in tracked:
-            new.append(slug)
-        print(f"- {slug:28} {creator:10} lanzado {o.get('releaseDate')}  effort por defecto={(o.get('effort') or {}).get('slug')}  "
-              f"II={o.get('intelligenceIndex')}  [{mark}]")
+    listed, new = {}, []
+    for prov, url in urls.items():
+        best = {}
+        for o in F.enclosing_objects(F.flight_text(pages[url]), "intelligenceIndex"):
+            rel = o.get("release") or {}
+            # El registro base de cada modelo es el que se llama igual que su release
+            if o.get("slug") and rel.get("slug") == o["slug"] and o.get("intelligenceIndex") is not None:
+                if o["slug"] not in best or len(o) > len(best[o["slug"]]):
+                    best[o["slug"]] = o
+        if not best:
+            print(f"- ¡AVISO! {prov}: 0 modelos en {url}; la página ha cambiado")
+        listed.update(best)
+        for slug, o in sorted(best.items(), key=lambda kv: kv[1].get("releaseDate") or "", reverse=True):
+            to = (o.get("release") or {}).get("deprecatedTo")
+            mark = "seguido" if slug in tracked else "NO SEGUIDO"
+            if slug not in tracked and not to:
+                new.append(slug)
+            print(f"- {slug:22} {prov:10} lanzado {o.get('releaseDate')}  effort base={(o.get('effort') or {}).get('slug')}  "
+                  f"II={o['intelligenceIndex']:.1f}  [{mark}]" + (f"  sustituido por {to}" if to else ""))
     gone = sorted(tracked - set(listed))
     if gone:
-        print(f"\nSeguidos que ya no aparecen en /models (¿retirados o renombrados?): {', '.join(gone)}")
-    print("\nNota: /models solo lista unos pocos modelos destacados; que un modelo no salga no prueba que no exista.")
+        print(f"\nSeguidos que ya no aparecen (¿retirados, sustituidos o renombrados?): {', '.join(gone)}")
 
     # Desde nov. 2026 las URLs /models/<slug>-<effort> redirigen a la base: los efforts se leen del payload
     print("\n## Variantes de effort (registros con release = slug base en /models/<slug base>)")
     for base, (_, display, _f, _v, efforts) in F.FAMILIES.items():
         configured = {base + suf for _, suf in efforts}
-        page = F.flight_text(F.fetch(f"{F.BASE}/models/{base}"))
-        found = sorted({o["slug"] for o in F.enclosing_objects(page, "intelligenceIndex")
-                        if (o.get("release") or {}).get("slug") == base and o.get("slug") not in configured
-                        and "non-reasoning" not in o.get("slug", "")})
-        status = ("existen y NO están en FAMILIES: " + ", ".join(found)) if found else "sin variantes nuevas"
-        print(f"- {display}: {status}")
+        found = {}
+        for o in F.enclosing_objects(F.flight_text(pages[fam_urls[base]]), "intelligenceIndex"):
+            if (o.get("release") or {}).get("slug") == base:
+                found[o["slug"]] = o
+                if o["slug"] == base and o["release"].get("deprecatedTo"):
+                    print(f"- {display}: AA lo da por SUSTITUIDO por {o['release']['deprecatedTo']}")
+        extra = {s: o for s, o in found.items() if s not in configured and "non-reasoning" not in s}
+        ok = sorted(s for s, o in extra.items() if o.get("intelligenceIndex") is not None)
+        no = sorted(set(extra) - set(ok))
+        print(f"- {display}: " + ("existen y NO están en FAMILIES: " + ", ".join(ok) if ok else "sin variantes nuevas")
+              + (f" (sin Intelligence Index, no se añaden: {', '.join(no)})" if no else ""))
     if new:
         print("\n## ¿Son competentes? (criterio de la skill: bien posicionado en al menos una cosa)")
         for slug in new:

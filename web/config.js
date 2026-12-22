@@ -7,6 +7,7 @@
 // benchmark "menos es mejor", se invierte. Los costes y tiempos se normalizan
 // en escala logarítmica. Un benchmark solo entra en la nota si lo tienen al
 // menos la mitad de los modelos, salvo que actives "incluir datos parciales".
+// Un modelo solo recibe nota si tiene medido al menos minGroupWeight del peso del grupo.
 
 window.AA_CONFIG = {
   families: {
@@ -19,12 +20,23 @@ window.AA_CONFIG = {
     // 10.º color, fuera de la paleta base: frente a los otros 9, ΔE normal ≥ 18 y
     // CVD (protan/deutan) ≥ 11. Repite la forma de Sonnet, pero no su color ni su empresa.
     "Gemini Hydrogen": { color: "#a01860", shape: "square", short: "Hydrogen" },
+    // Neon, Helium y las familias de Meta, Kimi y Mistral: colores elegidos con CIEDE2000 (normal,
+    // protan y deutan). La pareja nueva más parecida queda a 10,6, y dos familias con la misma
+    // forma están siempre a 29 o más. Con 18 familias, la forma es tan importante como el color.
+    "Gemini Neon":     { color: "#8d4441", shape: "cross", short: "Neon" },
+    "Gemini Helium":   { color: "#372b1d", shape: "triangle", short: "Helium" },
     // OpenAI: los 3 tonos libres de la paleta + el azul claro; validado con los 5
     // anteriores (ΔE normal ≥ 12,6). La forma distingue los pares más parecidos.
     "GPT Astra":     { color: "#008300", shape: "star", short: "Astra" },
     "GPT Sol":       { color: "#e87ba4", shape: "pentagon", short: "Sol" },
     "GPT Terra":     { color: "#9085e9", shape: "cross", short: "Terra" },
     "GPT Luna":      { color: "#86b6ef", shape: "triangle-down", short: "Luna" },
+    "Muse Wonder Full": { color: "#45b5b1", shape: "hexagon", short: "Wonder Full" },
+    "Muse Ember":       { color: "#4b0851", shape: "diamond", short: "Ember" },
+    "Kimi Pro":         { color: "#1b3235", shape: "pentagon" },
+    "Kimi Flash":       { color: "#6f867d", shape: "circle" },
+    "Mistral Flash":    { color: "#284700", shape: "triangle-down" },
+    "Mistral Nano":     { color: "#836186", shape: "star" },
   },
   // Empresas (campo provider de cada modelo): nombre en la barra y abreviatura en móvil.
   // Las familias se agrupan por empresa en el orden de "families".
@@ -34,38 +46,43 @@ window.AA_CONFIG = {
     Anthropic: { name: "Anthropic", abbr: "A", color: "#e34948" },
     Google:    { name: "Google",    abbr: "G", color: "#eda100" },
     OpenAI:    { name: "OpenAI",    abbr: "O", color: "#2a78d6" },
+    Meta:      { name: "Meta",      abbr: "M", color: "#45b5b1" },
+    Kimi:      { name: "Kimi",      abbr: "K", color: "#111111" },
+    Mistral:   { name: "Mistral",   abbr: "Mi", color: "#a01860" },
   },
-  efforts: ["max", "xhigh", "high", "medium", "low"],
+  efforts: ["max", "xhigh", "high", "medium", "low", "minimal"],
   coverageThreshold: 0.5,
+  // Parte mínima del peso de un grupo que un modelo debe tener medida para recibir nota en él
+  minGroupWeight: 0.7,
 
   groups: [
     { id: "software", short: "Software", icon: "code", name: "Ingeniería de software",
       desc: "Programar como agente: implementar, refactorizar y resolver tareas reales en repositorios y terminal.",
-      metrics: [["frontiercode_2_0", 1.5], ["terminal_bench_4_0", 1.5], ["frontiercode_1_1", 0.5], ["ext_swe_bench_pro", 1]] },
+      metrics: [["frontiercode_2_0", 1.5], ["terminal_bench_4_1", 1.5]] },
     { id: "bugs", short: "Bugs y ciber", icon: "bug", name: "Bugs y ciberseguridad",
-      desc: "Encontrar, reproducir y parchear fallos y vulnerabilidades. Artificial Analysis no mide ciberseguridad: la nota usa proxies (terminal, código agéntico). CyberBench y CWE-bench son externos y parciales.",
-      metrics: [["ext_cyberbench", 2], ["ext_cwe_bench", 1], ["terminal_bench_4_0", 1], ["itbench_sre", 1], ["frontiercode_2_0", 0.5]] },
+      desc: "Encontrar, reproducir y parchear fallos y vulnerabilidades. El Cyber Index de Artificial Analysis y CyberBench (Vals AI) solo cubren unos pocos de estos modelos: salvo que incluyas datos parciales, la nota usa proxies (terminal y código agéntico).",
+      metrics: [["aa_cyber_index", 2], ["ext_cyberbench", 1.5], ["terminal_bench_4_1", 1], ["frontiercode_2_0", 0.5]] },
     { id: "agents", short: "Agentes", icon: "bolt", name: "Agentes y automatización",
-      desc: "Completar flujos largos con herramientas: SaaS, terminal, incidencias SRE, hojas de cálculo.",
-      metrics: [["automationbench", 1.5], ["terminal_bench_4_0", 1], ["briefcase_elo", 1], ["itbench_sre", 1], ["analyst_agent", 1]] },
+      desc: "Completar flujos largos con herramientas: aplicaciones SaaS, terminal y proyectos con muchos archivos.",
+      metrics: [["automationbench", 1.5], ["terminal_bench_4_1", 1], ["briefcase_elo", 1]] },
     { id: "science", short: "Ciencia", icon: "flask", name: "Investigación científica",
-      desc: "Flujos de investigación, física de nivel investigador, código científico y conocimiento experto.",
-      metrics: [["terminal_bench_science", 1.5], ["critpt_v2_hard", 1], ["scicode", 1], ["critpt_v1", 0.5], ["hle_diamond", 0.5], ["vials", 1], ["mka_climb_wsr", 0.5]] },
+      desc: "Flujos de investigación, física de nivel investigador y conocimiento experto.",
+      metrics: [["terminal_bench_science", 1.5], ["frontierphysics", 1], ["critpt_v2_hard", 1], ["hle_diamond", 0.5], ["vials", 1], ["mka_climb_wsr", 0.5]] },
     { id: "reasoning", short: "Razonamiento", icon: "brain", name: "Razonamiento experto",
       desc: "Preguntas de frontera en matemáticas, ciencia y humanidades que requieren razonamiento profundo.",
-      metrics: [["hle_diamond", 1.5], ["hle", 1], ["critpt_v2_hard", 0.5], ["omniscience_accuracy", 0.5]] },
+      metrics: [["hle_diamond", 1.5], ["critpt_v2_hard", 1], ["omniscience_accuracy", 0.5]] },
     { id: "qa", short: "Dudas fiables", icon: "shield", name: "Consulta de dudas fiable",
       desc: "Responder preguntas factuales sin inventar: precisión, alucinación y saber decir «no lo sé».",
       metrics: [["omniscience_index", 1.5], ["omniscience_hallucination_rate", 1], ["omniscience_accuracy", 1], ["hle_diamond", 0.5]] },
     { id: "consulting", short: "Consultoría", icon: "briefcase", name: "Consultoría y asesoramiento",
       desc: "Trabajo de conocimiento de largo recorrido: informes, análisis, estrategia y entregables profesionales.",
-      metrics: [["briefcase_elo", 1.5], ["gdpval_elo", 1], ["cap_strategy_ops", 1], ["gdp_pdf_all_pass", 0.5]] },
+      metrics: [["briefcase_elo", 1.5], ["cap_strategy_ops", 1], ["gdp_pdf_all_pass", 0.5]] },
     { id: "engineering", short: "Ing. técnica", icon: "gear", name: "Ingeniería técnica",
       desc: "Ingeniería civil, eléctrica y mecánica: diseño, análisis, cálculo y documentación técnica.",
-      metrics: [["cap_engineering", 2], ["scicode", 0.5], ["terminal_bench_science", 0.5]] },
+      metrics: [["cap_engineering", 2], ["terminal_bench_science", 0.5], ["frontierphysics", 0.5]] },
     { id: "finance", short: "Finanzas", icon: "chart", name: "Finanzas y economía",
       desc: "Contabilidad, finanzas corporativas, análisis económico y modelado cuantitativo.",
-      metrics: [["cap_finance_accounting", 1.5], ["cap_economics", 1], ["gdp_pdf_all_pass", 0.5], ["analyst_agent", 0.5]] },
+      metrics: [["cap_finance_accounting", 1.5], ["cap_economics", 1], ["atlas_finance", 1], ["gdp_pdf_all_pass", 0.5]] },
     { id: "legal", short: "Legal", icon: "scale", name: "Legal",
       desc: "Contratos, investigación jurídica, redacción y revisión de cumplimiento.",
       metrics: [["cap_legal", 1.5], ["harvey_lab", 1]] },
@@ -74,10 +91,10 @@ window.AA_CONFIG = {
       metrics: [["cap_healthcare_medical", 1.5], ["mlcr", 1], ["healthbench", 1], ["healthbench_professional", 1]] },
     { id: "docs", short: "Documentos", icon: "doc", name: "Documentos y contexto largo",
       desc: "Leer, cruzar y sintetizar documentos muy largos, PDFs y expedientes fragmentados.",
-      metrics: [["lcr", 1.5], ["mlcr", 1], ["gdp_pdf_all_pass", 1]] },
+      metrics: [["gdp_pdf_all_pass", 1.5], ["mlcr", 1]] },
     { id: "visual", short: "Visual", icon: "eye", name: "Visual y multimodal",
-      desc: "Entender imágenes y crear experiencias visuales: 3D, vídeo, presentaciones. Casi todo con datos parciales.",
-      metrics: [["mmmu_pro", 1], ["aa3d_elo", 1], ["code2video_elo", 1]] },
+      desc: "Entender imágenes y crear experiencias 3D interactivas. Todo con datos parciales.",
+      metrics: [["mmmu_pro", 1], ["aa3d_elo", 1]] },
     { id: "efficiency", short: "Eficiencia", icon: "gauge", name: "Eficiencia",
       desc: "Barato y rápido: coste y tiempo por tarea, velocidad de salida y precio por token.",
       metrics: [["cost_per_task_usd", 1.5], ["time_per_task_s", 1], ["output_speed_tps", 0.5], ["price_blended_3to1", 0.5]] },
@@ -120,14 +137,16 @@ window.AA_CONFIG = {
   //   € = USD_API × precio_eur / (api_usd_mes × multiplicador_del_modelo × uso_del_límite)
   // api_usd_mes = USD de API que rinde el plan al mes si se agota el límite semanal
   // (low / mid / high). Son ESTIMACIONES de terceros: ningún proveedor lo publica.
-  // Investigado el 2026-11-11 (Google AI Pro y Gemini 4 Hydrogen, el 2026-11-13); detalle y fuentes en data/subscriptions_research.md.
+  // Investigado el 2026-11-11 (Google AI Pro, el 2026-11-13). El 2026-12-22 se revisaron en las webs oficiales
+  // los precios, los modelos de cada plan y el multiplicador de Astra. Meta, Kimi y Mistral no tienen planes
+  // aquí porque nadie ha medido cuánto rinden: sus modelos van siempre a precio de API. Detalle y fuentes en data/subscriptions_research.md.
   pricing: {
-    fxUsdPerEur: 1.1214, fxDate: "2026-11-10 (BCE)",
+    fxUsdPerEur: 1.0707, fxDate: "2026-12-21 (BCE)",
     defaults: { Anthropic: "claude-max", Google: "google-ai-ultra-5x", OpenAI: "chatgpt-pro-100" },
     // Niveles de precio para la gráfica de suscripciones de la portada (el primero es el inicial)
     homeTiers: [
       { id: "20", name: "≈ 20 €/mes", plans: ["claude-pro", "google-ai-pro", "chatgpt-plus"],
-        note: "Google AI Pro (21,99 €) incluye Gemini 4 Hydrogen, pero no Gemini 4 Carbon." },
+        note: "Google AI Pro (21,99 €) incluye Gemini 4 Neon y Gemini Helium, pero no Gemini 4 Carbon." },
       { id: "100", name: "≈ 100 €/mes", plans: ["claude-max", "google-ai-ultra-5x", "chatgpt-pro-100"] },
     ],
     // Por proveedor: título del selector de plan y familia de referencia para la portada
@@ -137,9 +156,10 @@ window.AA_CONFIG = {
       OpenAI: { label: "Plan de ChatGPT", ref: "GPT Sol", refName: "GPT-6.2 Sol" },
     },
     // Valor por unidad de límite respecto al modelo de referencia de cada proveedor
-    // (Fable gasta el límite ~2,5× más rápido que Opus; Astra rinde ~1,4× más que Sol: medido con GPT-6 Astra y GPT-6.1 Sol)
-    modelMult: { Fable: 0.4, "GPT Astra": 1.4 },
-    multNote: "Fable gasta el límite unas 2,5 veces más rápido que Opus, y GPT Astra rinde unas 1,4 veces más API por unidad de límite que GPT Sol (estimaciones hechas con GPT-6 Astra y GPT-6.1 Sol, sin verificar aún para la versión 6.2).",
+    // Fable gasta el límite ~2,5× más rápido que Opus. GPT-6.3 Astra: OpenAI publica 18-150 mensajes cada 5 h
+    // frente a 17-180 de GPT-6.2 Sol (0,85×) y su token cuesta 4× más → 3,4× (rango 3,3-4,2). Con 6.2 Astra eran 6-50.
+    modelMult: { Fable: 0.4, "GPT Astra": 3.4 },
+    multNote: "Fable gasta el límite unas 2,5 veces más rápido que Opus. GPT-6.3 Astra rinde unas 3,4 veces más API por unidad de límite que GPT Sol: se calcula con los mensajes por plan que publica OpenAI y el precio por token, y nadie lo ha medido aún.",
     plans: [
       { id: "claude-pro", provider: "Anthropic", name: "Claude Pro", short: "Pro", priceEur: 21.78,
         api: { low: 600, mid: 850, high: 1200 }, payg: ["Fable"], confidence: "media",
@@ -152,18 +172,18 @@ window.AA_CONFIG = {
         note: "Antes «Max 20x». 10× el límite semanal de Pro, sin límite de 5 h + 200 $/mes de créditos de API." },
       { id: "google-ai-pro", provider: "Google", name: "Google AI Pro", short: "AI Pro", priceEur: 21.99,
         api: { low: 60, mid: 150, high: 400 }, payg: ["Gemini Carbon"], confidence: "baja",
-        note: "Incluye Gemini 4 Hydrogen (también en Antigravity) y Argon, pero no Gemini 4 Carbon, que se paga aparte a precio de API. Sin mediciones públicas del límite: estimación a partir de un caso de marzo de 2026 (unos 90 $ al mes) y de las subidas de límites posteriores." },
+        note: "Incluye Gemini 4 Neon (también en Antigravity) y Gemini Helium. Gemini 4 Carbon solo entra en el Modo IA del Buscador: para lo demás se paga aparte a precio de API. Sin mediciones públicas del límite: estimación a partir de un caso de marzo de 2026 (unos 90 $ al mes) y de las subidas de límites posteriores." },
       { id: "google-ai-ultra-5x", provider: "Google", name: "Google AI Ultra", short: "AI Ultra", priceEur: 99.99,
         api: { low: 300, mid: 750, high: 2000 }, confidence: "baja",
-        note: "Plan de 99,99 € (5× AI Pro). Incluye Carbon y Hydrogen. Sin mediciones públicas: supone la misma proporción que AI Pro." },
+        note: "Plan de 99,99 € (5× AI Pro). Incluye Carbon, Neon y Helium. Sin mediciones públicas: supone la misma proporción que AI Pro." },
       { id: "google-ai-ultra-20x", provider: "Google", name: "Google AI Ultra 20x", short: "AI Ultra 20x", priceEur: 219.99,
         api: { low: 1200, mid: 3000, high: 8000 }, confidence: "baja",
-        note: "20× AI Pro por 10× su precio: se supone el doble de rendimiento por €. Incluye Carbon y Hydrogen. Sin mediciones públicas." },
+        note: "20× AI Pro por 10× su precio: se supone el doble de rendimiento por €. Incluye Carbon, Neon y Helium. Sin mediciones públicas." },
       // OpenAI: valores de referencia medidos con GPT-6.1 Sol (GPT-6.2 Sol tiene el mismo precio de API). Desde el 29/10/2026 Pro rinde ~2× más por $ que Plus.
       // ChatGPT Go no se incluye: solo da GPT-6 Luna.
       { id: "chatgpt-plus", provider: "OpenAI", name: "ChatGPT Plus", short: "Plus", priceEur: 23,
         api: { low: 150, mid: 211, high: 285 }, confidence: "media",
-        note: "Incluye los cuatro modelos (Astra, Sol 6.1 y Terra 6.1 solo en Codex y Work), con límite cada 5 horas y semanal. Según SemiAnalysis, el tope equivale a unos 211 $ al mes de API con GPT-6.1 Sol." },
+        note: "Incluye los cuatro modelos (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra y GPT-6 Luna), con límite cada 5 horas y semanal. Según SemiAnalysis, el tope equivale a unos 211 $ al mes de API con GPT-6.1 Sol." },
       { id: "chatgpt-pro-100", provider: "OpenAI", name: "ChatGPT Pro 100", short: "Pro 100", priceEur: 103,
         api: { low: 1990, mid: 2210, high: 3380 }, confidence: "media-baja",
         note: "10 veces el uso de Plus desde el 29/10/2026, sin límite de 5 horas y con 100 $ al mes de créditos de API. Supone que la duplicación de límites de octubre es permanente." },

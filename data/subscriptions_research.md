@@ -469,3 +469,37 @@ Same method and FX as above (ECB 2026-11-10, 1.1214). Baseline model: **GPT-6.1 
 - The help.openai.com articles: the official 10x / 20x / 50x wording and Plus access to Astra.
 - The euro prices at chatgpt.com/es-ES checkout.
 - A post-doubling measurement: a fixed Sol 6.1 task, reading Codex `/status` before and after.
+
+---
+
+# 10. Review on 2026-12-22 (new models, included models, Astra multiplier, FX)
+
+Official pages fetched that day. Plan prices did not change, and no new third-party measurement of API-equivalent value was looked for: the API-USD figures in §0 and §9 are still those of November.
+
+| Topic | What the official page says | Effect on `web/config.js` |
+|---|---|---|
+| Claude plans (claude.com/pricing) | Pro $20, Max $100, Ultra $200. Fable: usage credits on Pro, 50% of the weekly limit on Max and Ultra. Opus 5.6 ($4/$20) and Sonnet 5.6 ($2/$10) replace 5.5 at the same API price | none |
+| Claude holiday offer (anthropic.com, 2026-12-21) | Up to 2x usage on eligible paid plans until January 3, 2027 | not applied: temporary |
+| Google AI Pro, 21.99 € (gemini.google/es/subscriptions) | Gemini app: Gemini 4 Neon and Gemini Helium. Antigravity: Neon. Carbon only in AI Mode in Search | note updated; Carbon stays pay-as-you-go |
+| Google AI Ultra, 99.99 € / 219.99 € | Highest access to Helium, Neon and Carbon | note updated |
+| ChatGPT plans (learn.chatgpt.com/docs/pricing) | Plus $20, Pro $100 / $200 / $500. GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna on Plus and Pro | note updated |
+| FX (ECB, 2026-12-21) | 1 EUR = 1.0707 USD (was 1.1214) | `fxUsdPerEur` |
+
+**GPT-6.3 Astra multiplier: 3.4 (range 3.3–4.2), was 1.4.** ESTIMATE, not measured.
+- OpenAI's local messages per 5 h on Plus: GPT-6.3 Astra 18–150, GPT-6.2 Astra 6–50, GPT-6.2 Sol 17–180. So 6.3 Astra gets exactly 3x the messages of 6.2 Astra.
+- Midpoint ratio to Sol: 84 / 98.5 = 0.85. Astra costs 4x Sol per token ($8/$40 vs $2/$10), so 0.85 × 4 = 3.4. The ends of the ranges give 3.3 and 4.2.
+- ASSUMPTIONS: a message uses the same number of tokens on both models, and the 5-hour ratio also holds for the weekly limit (Pro has no 5-hour limit).
+- Cross-check: the same method gives 1.1 for GPT-6.2 Astra and 1.4 for GPT-6 Astra, which matches the 1.4 measured by SemiAnalysis (§9).
+
+**Meta, Kimi and Mistral.** No plan is included: no source measures how much API value their plans give (Mistral Pro is $14.99/mo before tax). Their models are always shown at API price, and the web says so. Muse Wonder Full is sold only by subscription in Muse Code (dev.meta.ai), so it has no cost per task. Kimi K3.2 Flash is not on the API yet (platform.kimi.ai); the announced price is $0.30 / $1.20.
+
+# 11. Plans for the "¿Cuál me conviene?" quiz (2026-12-22)
+
+- Data: `web/planes.js`. Verbatim quotes, source URLs and open gaps per plan and discount: `data/plans_sources.json`.
+- Every quote was checked against the downloaded page text on 2026-12-22.
+- Not confirmed by the vendor: the 5.49 EUR/month student price of Google AI Pro (press; Google confirms the discount, not the figure),
+  Perplexity Pro in EUR (Movistar reference price), and whether Perplexity Education Pro is sold in Spain (not counted).
+- Usage caps marked `guess: true` are assumptions (Mistral, Kimi, Copilot Free and Student, Perplexity, ChatGPT Free and Go, Claude Free, Google Workspace).
+- Paid Claude, ChatGPT and Google AI caps use, or are derived from, the low end of the ranges in `web/config.js` (`pricing.plans[].api.low`).
+- Left out on purpose: Microsoft 365 Premium (models not disclosed), Meta Muse and Muse Code (app model not in the dataset; sale in Spain
+  not confirmed for Muse Code), Grok and Cursor (own models not in the dataset; Cursor Pro closed to new customers), ChatGPT Pro 500.

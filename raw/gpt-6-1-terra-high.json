@@ -17,7 +17,11 @@
  "release": {
   "slug": "gpt-6-1-terra",
   "name": "GPT-6.1 Terra",
-  "deprecatedTo": null
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "medium",
+   "label": "medium"
+  }
  },
  "deprecated": false,
  "isOpenWeights": false,
@@ -30,22 +34,23 @@
  "licenseUrl": null,
  "modelWeightsSourceUrl": null,
  "microevalsEnabled": false,
- "intelligenceIndex": 42.4344508712563,
+ "intelligenceIndex": 37.9312786790921,
+ "progressIndex": 334.54365644588,
  "capabilities": {
-  "financeAndAccounting": 44.2078975186639,
-  "strategyAndOps": 47.4487526644231,
-  "legal": 42.4995079663352,
-  "engineering": 46.424690530303,
-  "economics": 43.11615
+  "financeAndAccounting": 46.5400263153396,
+  "strategyAndOps": 47.254612576228,
+  "legal": 44.0374308246474,
+  "engineering": 41.1066632891538,
+  "economics": 45.21615
  },
  "omniscience": 27.766666666666666,
  "omniscienceAccuracy": 0.4726666666666667,
  "omniscienceHallucinationRate": 0.3697850821744627,
- "gdpPdfAllPass": 0.28,
- "gdpval": 1353.41,
+ "gdpPdfAllPass": 0.42,
+ "gdpval": 1354.12,
  "gdpvalInterval": {
-  "lower": 1330.84,
-  "upper": 1375.97
+  "lower": 1332.55,
+  "upper": 1375.7
  },
  "itBenchSre": null,
  "tau2": null,
@@ -53,12 +58,19 @@
  "terminalbenchHard": null,
  "terminalBench21": null,
  "terminalBench40": 0.419191919191919,
- "frontierCode": 0.371596,
- "frontierCode20": 0.37457904040404,
+ "terminalBench41": 0.429292929292929,
+ "frontiercode": 0.371596,
+ "frontiercode20": 0.37457904040404,
  "terminalBenchScience": 0.333333333333333,
  "healthbench": null,
- "vialsScore": null,
+ "vials": null,
  "mkaClimbWsr": null,
+ "frontierphysics": 0.07562151830932035,
+ "calendarbench": null,
+ "atlasFinance": null,
+ "tinkerbench": null,
+ "inboxbench": null,
+ "morningbrief": null,
  "healthbenchProfessional": null,
  "hleDiamond": 0.354,
  "critptAgenticHard": 0.615,
@@ -73,7 +85,7 @@
  "livecodebench": null,
  "aime25": null,
  "analystAgent": null,
- "automationBenchPartialScore": 0.584605963496433,
+ "automationbenchPartialScore": 0.60252646824294,
  "price1mInputTokens": 1,
  "price1mOutputTokens": 5,
  "cacheHitPrice": 0.05,
@@ -84,27 +96,27 @@
  "price1mBlended0To1To1": 3,
  "price1mBlended100To1To1": 0.10784313725490197,
  "price1mBlended0To100To1": 1.0396039603960396,
- "intelligenceIndexTimePerTask": 256.0123463704923,
+ "intelligenceIndexTimePerTask": 344.0148722960206,
  "intelligenceIndexCost": {
-  "total": 266.79498336499194,
-  "input": 163.89481336499196,
-  "nonCacheInput": 17.149565,
-  "cacheRead": 64.03249855770866,
-  "cacheWrite": 82.7127498072833,
-  "output": 102.90017,
-  "reasoning": 51.92525,
-  "answer": 50.97492
+  "total": 228.90029237428197,
+  "input": 138.480547374282,
+  "nonCacheInput": 1.015093,
+  "cacheRead": 69.70706950523825,
+  "cacheWrite": 67.75838486904375,
+  "output": 90.41974499999998,
+  "reasoning": 51.1121,
+  "answer": 39.307644999999994
  },
  "intelligenceIndexCostPerTask": {
   "cost": {
-   "total": 0.2592796466169722,
-   "input": 0.17554726000517462,
-   "nonCacheInput": 0.00815036255,
-   "cacheRead": 0.08830853690622348,
-   "cacheWrite": 0.07908836054895113,
-   "output": 0.08373238661179763,
-   "reasoning": 0.038089731919092706,
-   "answer": 0.04564265469270494
+   "total": 0.31206547309018495,
+   "input": 0.2096798177975147,
+   "nonCacheInput": 8.312655e-05,
+   "cacheRead": 0.11214992188551272,
+   "cacheWrite": 0.09744676936200199,
+   "output": 0.1023856552926703,
+   "reasoning": 0.04436294952944278,
+   "answer": 0.05802270576322752
   },
   "evaluations": [
    {
@@ -113,10 +125,10 @@
    },
    {
     "slug": "automationbench-aa",
-    "weightedCostPerTask": 0.005408247796816858
+    "weightedCostPerTask": 0.006551228401878059
    },
    {
-    "slug": "terminalbench-4-0",
+    "slug": "terminalbench-4-1",
     "weightedCostPerTask": 0.04375420474275898
    },
    {
@@ -129,15 +141,15 @@
    },
    {
     "slug": "gdp-pdf",
-    "weightedCostPerTask": 0.008558380999999999
+    "weightedCostPerTask": 0.0025400807644513457
    },
    {
     "slug": "hle-diamond",
     "weightedCostPerTask": 0.0018256048
    },
    {
-    "slug": "critpt-v2-hard",
-    "weightedCostPerTask": 0.006905784505761552
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 0.06456693060946175
    },
    {
     "slug": "terminal-bench-science",
@@ -146,40 +158,41 @@
   ]
  },
  "canonicalIntelligenceIndexTokenCount": {
-  "input": 1363969736,
-  "output": 20580034,
-  "answer": 10194984,
-  "reasoning": 10385050
+  "input": 1449363191,
+  "output": 18083949,
+  "answer": 7861529,
+  "reasoning": 10222420
  },
  "intelligenceIndexOutputTokensPerTask": {
-  "reasoning": 7617.94638381854,
-  "answer": 9128.530938540987,
-  "output": 16746.477322359526
+  "reasoning": 8872.589905888555,
+  "answer": 11604.541152645503,
+  "output": 20477.131058534058
  },
+ "intelligenceIndexInputTokensPerTask": 2321038.9797498556,
  "briefcaseBreakdown": {
   "overall": {
-   "elo": 1265.03,
-   "lower95ci": 1255.29,
-   "upper95ci": 1275.1
+   "elo": 1264.73,
+   "lower95ci": 1255.8,
+   "upper95ci": 1273.9
   }
  },
  "headline": {
-  "outputSpeed": 65.412772312647,
-  "timeToFirstToken": 10.4996585468136,
-  "timeToFirstAnswerToken": 10.4996585468136
+  "outputSpeed": 59.5239703500776,
+  "timeToFirstToken": 11.2908960048492,
+  "timeToFirstAnswerToken": 11.2908960048492
  },
  "multiTurn": {
-  "timeToFirstToken": 5.25913514537716
+  "timeToFirstToken": 4.06750231227259
  },
  "workloads": {
   "1k": {
-   "timeToFirstToken": 16.8820828952778
+   "timeToFirstToken": 17.7546643293055
   },
   "10k": {
-   "timeToFirstToken": 22.2959615167222
+   "timeToFirstToken": 19.8550541379722
   },
   "100k": {
-   "timeToFirstToken": 8.04250143275013
+   "timeToFirstToken": 17.933150625
   }
  },
  "performanceDataSource": {
@@ -212,6 +225,5 @@
  "outputModalityText": true,
  "outputModalityImage": false,
  "outputModalitySpeech": false,
- "outputModalityVideo": false,
- "cacheWritePrice": 1.25
+ "outputModalityVideo": false
 }

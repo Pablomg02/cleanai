@@ -1,0 +1,225 @@
+{
+ "id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+ "slug": "gpt-6-3-astra-high",
+ "name": "GPT-6.3 Astra (High)",
+ "shortName": "GPT-6.3 Astra (high)",
+ "suffix": "High",
+ "chartDefaultSelected": false,
+ "chartHighlighted": false,
+ "releaseDate": "2026-12-11",
+ "knowledgeCutoffDate": null,
+ "isReasoning": true,
+ "effort": {
+  "slug": "high",
+  "label": "high",
+  "level": 40
+ },
+ "release": {
+  "slug": "gpt-6-3-astra",
+  "name": "GPT-6.3 Astra",
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "medium",
+   "label": "medium"
+  }
+ },
+ "deprecated": false,
+ "isOpenWeights": false,
+ "openSourceCategorization": "proprietary",
+ "parameters": null,
+ "inferenceParametersActiveBillions": null,
+ "sizeClass": "large",
+ "contextWindowTokens": 1000000,
+ "licenseName": null,
+ "licenseUrl": null,
+ "modelWeightsSourceUrl": null,
+ "microevalsEnabled": false,
+ "intelligenceIndex": 57.6399601431962,
+ "progressIndex": 363.245869319461,
+ "capabilities": {
+  "financeAndAccounting": 61.2796073075548,
+  "strategyAndOps": 62.7018870709278,
+  "legal": 58.102735604469,
+  "engineering": 60.5791658717184,
+  "economics": 61.46
+ },
+ "omniscience": 43.1,
+ "omniscienceAccuracy": 0.628,
+ "omniscienceHallucinationRate": 0.5295698924731183,
+ "gdpPdfAllPass": 0.458,
+ "gdpval": null,
+ "itBenchSre": null,
+ "tau2": null,
+ "tauBanking": null,
+ "terminalbenchHard": null,
+ "terminalBench21": null,
+ "terminalBench40": null,
+ "terminalBench41": 0.641414141414141,
+ "frontiercode": null,
+ "frontiercode20": 0.449530050505051,
+ "terminalBenchScience": 0.780952380952381,
+ "healthbench": null,
+ "vials": null,
+ "mkaClimbWsr": null,
+ "frontierphysics": 0.2767560622800614,
+ "calendarbench": null,
+ "atlasFinance": null,
+ "tinkerbench": null,
+ "inboxbench": null,
+ "morningbrief": null,
+ "healthbenchProfessional": null,
+ "hleDiamond": 0.66,
+ "critptAgenticHard": 0.705,
+ "scicode": null,
+ "lcr": null,
+ "ifbench": null,
+ "hle": null,
+ "gpqa": null,
+ "critpt": null,
+ "apexAgents": null,
+ "mmmuPro": 0.871676300578035,
+ "livecodebench": null,
+ "aime25": null,
+ "analystAgent": null,
+ "automationbenchPartialScore": 0.7767742193516664,
+ "price1mInputTokens": 8,
+ "price1mOutputTokens": 40,
+ "cacheHitPrice": 0.4,
+ "cacheHitDiscountPercent": 0.95,
+ "pricePer1k1mpImages": null,
+ "price1mBlended0To3To1": 16,
+ "price1mBlended7To2To1": 5.88,
+ "price1mBlended0To1To1": 24,
+ "price1mBlended100To1To1": 0.8627450980392157,
+ "price1mBlended0To100To1": 8.316831683168317,
+ "intelligenceIndexTimePerTask": 309.1913593789677,
+ "intelligenceIndexCost": {
+  "total": 1688.9880245737138,
+  "input": 1103.556984573714,
+  "nonCacheInput": 8.120752,
+  "cacheRead": 533.6460919760952,
+  "cacheWrite": 561.7901405976187,
+  "output": 585.43104,
+  "reasoning": 231.32284,
+  "answer": 354.1082
+ },
+ "intelligenceIndexCostPerTask": {
+  "cost": {
+   "total": 2.391622841671564,
+   "input": 1.7091754165272266,
+   "nonCacheInput": 0.0006650128,
+   "cacheRead": 0.8627977704163264,
+   "cacheWrite": 0.8457126333109001,
+   "output": 0.6824474251443372,
+   "reasoning": 0.15409208606645208,
+   "answer": 0.5283553390778851
+  },
+  "evaluations": [
+   {
+    "slug": "aa-briefcase",
+    "weightedCostPerTask": 0.5871712668674507
+   },
+   {
+    "slug": "automationbench-aa",
+    "weightedCostPerTask": 0.04194635396622045
+   },
+   {
+    "slug": "terminalbench-4-1",
+    "weightedCostPerTask": 0.23898575844024125
+   },
+   {
+    "slug": "frontiercode-2-0",
+    "weightedCostPerTask": 0.3835069750980707
+   },
+   {
+    "slug": "omniscience",
+    "weightedCostPerTask": 0.0024250903999999997
+   },
+   {
+    "slug": "gdp-pdf",
+    "weightedCostPerTask": 0.01728044381799584
+   },
+   {
+    "slug": "hle-diamond",
+    "weightedCostPerTask": 0.0114298304
+   },
+   {
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 0.529422989055824
+   },
+   {
+    "slug": "terminal-bench-science",
+    "weightedCostPerTask": 0.5794541336257608
+   }
+  ]
+ },
+ "canonicalIntelligenceIndexTokenCount": {
+  "input": 1391309338,
+  "output": 14635776,
+  "answer": 8852705,
+  "reasoning": 5783071
+ },
+ "intelligenceIndexOutputTokensPerTask": {
+  "reasoning": 3852.3021516613017,
+  "answer": 13208.883476947125,
+  "output": 17061.185628608426
+ },
+ "intelligenceIndexInputTokensPerTask": 2241648.815971906,
+ "briefcaseBreakdown": {
+  "overall": {
+   "elo": 1644.97,
+   "lower95ci": 1635.3,
+   "upper95ci": 1656.27
+  }
+ },
+ "headline": {
+  "outputSpeed": 55.1800207576208,
+  "timeToFirstToken": 12.9719083006627,
+  "timeToFirstAnswerToken": 12.9719083006627
+ },
+ "multiTurn": {
+  "timeToFirstToken": 3.08171468653834
+ },
+ "workloads": {
+  "1k": {
+   "timeToFirstToken": 15.3687646085556
+  },
+  "10k": {
+   "timeToFirstToken": 19.4996170310555
+  },
+  "100k": {
+   "timeToFirstToken": 33.71792410475
+  }
+ },
+ "performanceDataSource": {
+  "type": "firstParty",
+  "providerName": "OpenAI"
+ },
+ "priceDataSource": {
+  "type": "firstParty",
+  "providerName": "OpenAI"
+ },
+ "creator": {
+  "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+  "slug": "openai",
+  "name": "OpenAI",
+  "logo": "/img/logos/openai.svg",
+  "color": "#1f1f1f",
+  "country": "us"
+ },
+ "hosts": [
+  {
+   "slug": "openai",
+   "name": "OpenAI",
+   "logo": "/img/logos/openai.svg"
+  }
+ ],
+ "inputModalityText": true,
+ "inputModalityImage": true,
+ "inputModalitySpeech": true,
+ "inputModalityVideo": true,
+ "outputModalityText": true,
+ "outputModalityImage": false,
+ "outputModalitySpeech": false,
+ "outputModalityVideo": false
+}

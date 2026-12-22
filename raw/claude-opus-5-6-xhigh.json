@@ -1,0 +1,230 @@
+{
+ "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+ "slug": "claude-opus-5-6-xhigh",
+ "name": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+ "shortName": "Claude Opus 5.6 (xhigh)",
+ "suffix": "Xhigh, Default Fallback",
+ "chartDefaultSelected": false,
+ "chartHighlighted": false,
+ "releaseDate": "2026-12-21",
+ "knowledgeCutoffDate": null,
+ "isReasoning": true,
+ "effort": {
+  "slug": "xhigh",
+  "label": "xhigh",
+  "level": 50
+ },
+ "release": {
+  "slug": "claude-opus-5-6",
+  "name": "Claude Opus 5.6",
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "medium",
+   "label": "medium"
+  }
+ },
+ "deprecated": false,
+ "isOpenWeights": false,
+ "openSourceCategorization": "proprietary",
+ "parameters": null,
+ "inferenceParametersActiveBillions": null,
+ "sizeClass": "large",
+ "contextWindowTokens": 1000000,
+ "licenseName": null,
+ "licenseUrl": null,
+ "modelWeightsSourceUrl": null,
+ "microevalsEnabled": false,
+ "intelligenceIndex": 61.9853089762242,
+ "progressIndex": 363.717465461683,
+ "capabilities": {
+  "financeAndAccounting": 68.7484934014996,
+  "strategyAndOps": 69.6160104204031,
+  "legal": 67.5470088477465,
+  "engineering": 66.9318086585468,
+  "economics": 66.89535
+ },
+ "omniscience": 67.46666666666667,
+ "omniscienceAccuracy": 0.761,
+ "omniscienceHallucinationRate": 0.3612273361227336,
+ "harveyLab": 0.07222222222222222,
+ "gdpPdfAllPass": 0.418,
+ "gdpval": 1719.88,
+ "gdpvalInterval": {
+  "lower": 1697.58,
+  "upper": 1742.17
+ },
+ "itBenchSre": null,
+ "tau2": null,
+ "tauBanking": null,
+ "terminalbenchHard": null,
+ "terminalBench21": null,
+ "terminalBench40": null,
+ "terminalBench41": 0.686868686868687,
+ "frontiercode": null,
+ "frontiercode20": 0.532383333333333,
+ "terminalBenchScience": 0.728571428571429,
+ "healthbench": 0.6435332499303892,
+ "vials": null,
+ "mkaClimbWsr": 0.5563609432174481,
+ "frontierphysics": 0.252902922131739,
+ "calendarbench": null,
+ "atlasFinance": 0.3,
+ "tinkerbench": null,
+ "inboxbench": null,
+ "morningbrief": null,
+ "healthbenchProfessional": 0.7303780258784516,
+ "hleDiamond": 0.748,
+ "critptAgenticHard": 0.735,
+ "scicode": null,
+ "lcr": null,
+ "ifbench": null,
+ "hle": null,
+ "gpqa": null,
+ "critpt": null,
+ "apexAgents": null,
+ "mmmuPro": null,
+ "livecodebench": null,
+ "aime25": null,
+ "analystAgent": null,
+ "automationbenchPartialScore": 0.8573466276524396,
+ "price1mInputTokens": 4,
+ "price1mOutputTokens": 20,
+ "cacheHitPrice": 0.2,
+ "cacheHitDiscountPercent": 0.95,
+ "pricePer1k1mpImages": null,
+ "price1mBlended0To3To1": 8,
+ "price1mBlended7To2To1": 2.94,
+ "price1mBlended0To1To1": 12,
+ "price1mBlended100To1To1": 0.43137254901960786,
+ "price1mBlended0To100To1": 4.158415841584159,
+ "intelligenceIndexTimePerTask": 525.6079693010539,
+ "intelligenceIndexCost": {
+  "total": 2410.053757518533,
+  "input": 1335.5532824052282,
+  "nonCacheInput": 4.866583898046,
+  "cacheRead": 649.7689033766942,
+  "cacheWrite": 680.9177951304879,
+  "output": 1074.5004751133051,
+  "reasoning": 570.76870223358,
+  "answer": 503.7317728797249
+ },
+ "intelligenceIndexCostPerTask": {
+  "cost": {
+   "total": 3.4770609930777407,
+   "input": 2.093892309837993,
+   "nonCacheInput": 0.000382452709222,
+   "cacheRead": 1.08471384268402,
+   "cacheWrite": 1.0087960144447508,
+   "output": 1.3831686832397474,
+   "reasoning": 0.6178785491176858,
+   "answer": 0.7652901341220618
+  },
+  "evaluations": [
+   {
+    "slug": "aa-briefcase",
+    "weightedCostPerTask": 0.97354399359054
+   },
+   {
+    "slug": "automationbench-aa",
+    "weightedCostPerTask": 0.05838119577422884
+   },
+   {
+    "slug": "terminalbench-4-1",
+    "weightedCostPerTask": 0.33226330312148067
+   },
+   {
+    "slug": "frontiercode-2-0",
+    "weightedCostPerTask": 0.4910185900823944
+   },
+   {
+    "slug": "omniscience",
+    "weightedCostPerTask": 0.0015006406
+   },
+   {
+    "slug": "gdp-pdf",
+    "weightedCostPerTask": 0.02215866491170964
+   },
+   {
+    "slug": "hle-diamond",
+    "weightedCostPerTask": 0.018466194807747003
+   },
+   {
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 0.7307028975547486
+   },
+   {
+    "slug": "terminal-bench-science",
+    "weightedCostPerTask": 0.8490255126348915
+   }
+  ]
+ },
+ "canonicalIntelligenceIndexTokenCount": {
+  "input": 3137189515,
+  "output": 52482643,
+  "answer": 24965785,
+  "reasoning": 27516858
+ },
+ "intelligenceIndexOutputTokensPerTask": {
+  "reasoning": 30325.069159314757,
+  "answer": 37881.6913561494,
+  "output": 68206.76051546415
+ },
+ "intelligenceIndexInputTokensPerTask": 5146892.7721432755,
+ "briefcaseBreakdown": {
+  "overall": {
+   "elo": 1700.46,
+   "lower95ci": 1689.55,
+   "upper95ci": 1711.9
+  }
+ },
+ "headline": {
+  "outputSpeed": 129.767363699155,
+  "timeToFirstToken": 26.3504869522361,
+  "timeToFirstAnswerToken": 26.3504869522361
+ },
+ "multiTurn": {
+  "timeToFirstToken": 18.85703647875
+ },
+ "workloads": {
+  "1k": {
+   "timeToFirstToken": 10.1237545241666
+  },
+  "10k": {
+   "timeToFirstToken": 11.153075847
+  },
+  "100k": {
+   "timeToFirstToken": 80.254981906
+  }
+ },
+ "performanceDataSource": {
+  "type": "firstParty",
+  "providerName": "Anthropic"
+ },
+ "priceDataSource": {
+  "type": "firstParty",
+  "providerName": "Anthropic"
+ },
+ "creator": {
+  "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "logo": "/img/logos/anthropic.svg",
+  "color": "#cc785c",
+  "country": "us"
+ },
+ "hosts": [
+  {
+   "slug": "anthropic",
+   "name": "Anthropic",
+   "logo": "/img/logos/anthropic.svg"
+  }
+ ],
+ "inputModalityText": true,
+ "inputModalityImage": true,
+ "inputModalitySpeech": false,
+ "inputModalityVideo": false,
+ "outputModalityText": true,
+ "outputModalityImage": false,
+ "outputModalitySpeech": false,
+ "outputModalityVideo": false
+}

@@ -17,7 +17,11 @@
  "release": {
   "slug": "gpt-6-1-terra",
   "name": "GPT-6.1 Terra",
-  "deprecatedTo": null
+  "deprecatedTo": null,
+  "defaultEffort": {
+   "slug": "medium",
+   "label": "medium"
+  }
  },
  "deprecated": false,
  "isOpenWeights": false,
@@ -30,24 +34,25 @@
  "licenseUrl": null,
  "modelWeightsSourceUrl": null,
  "microevalsEnabled": true,
- "intelligenceIndex": 51.3265188577015,
+ "intelligenceIndex": 46.9858536044553,
+ "progressIndex": 346.0973285567,
  "capabilities": {
-  "financeAndAccounting": 48.9942076168811,
-  "strategyAndOps": 50.0150723234021,
-  "legal": 46.3841187912948,
-  "healthcareAndMedical": 44.7227955763038,
-  "engineering": 54.7359752164502,
-  "economics": 48.4951333333333
+  "financeAndAccounting": 51.6890695092602,
+  "strategyAndOps": 50.0318353532471,
+  "legal": 47.7659924575199,
+  "healthcareAndMedical": 44.668416574979,
+  "engineering": 49.4987558200134,
+  "economics": 50.5951333333333
  },
  "omniscience": 29.566666666666666,
  "omniscienceAccuracy": 0.47633333333333333,
  "omniscienceHallucinationRate": 0.3450031826861871,
  "mlcrOverall": 0.305555555555556,
- "gdpPdfAllPass": 0.286,
- "gdpval": 1475.84,
+ "gdpPdfAllPass": 0.426,
+ "gdpval": 1480.53,
  "gdpvalInterval": {
-  "lower": 1453.16,
-  "upper": 1498.52
+  "lower": 1459,
+  "upper": 1502.05
  },
  "itBenchSre": null,
  "tau2": null,
@@ -55,12 +60,19 @@
  "terminalbenchHard": null,
  "terminalBench21": null,
  "terminalBench40": 0.555555555555556,
- "frontierCode": 0.36025,
- "frontierCode20": 0.423200505050505,
+ "terminalBench41": 0.565656565656566,
+ "frontiercode": 0.36025,
+ "frontiercode20": 0.42075101010101,
  "terminalBenchScience": 0.576190476190476,
  "healthbench": null,
- "vialsScore": 0.6024844720496895,
+ "vials": 0.6024844720496895,
  "mkaClimbWsr": 0.43755021366952485,
+ "frontierphysics": 0.15053942399267728,
+ "calendarbench": 0.461538461538462,
+ "atlasFinance": null,
+ "tinkerbench": null,
+ "inboxbench": 0.266666666666667,
+ "morningbrief": null,
  "healthbenchProfessional": null,
  "hleDiamond": 0.473,
  "critptAgenticHard": 0.68,
@@ -75,7 +87,7 @@
  "livecodebench": null,
  "aime25": null,
  "analystAgent": null,
- "automationBenchPartialScore": 0.6016762327257726,
+ "automationbenchPartialScore": 0.6396107987376322,
  "price1mInputTokens": 1,
  "price1mOutputTokens": 5,
  "cacheHitPrice": 0.05,
@@ -86,27 +98,27 @@
  "price1mBlended0To1To1": 3,
  "price1mBlended100To1To1": 0.10784313725490197,
  "price1mBlended0To100To1": 1.0396039603960396,
- "intelligenceIndexTimePerTask": 872.4257053629412,
+ "intelligenceIndexTimePerTask": 1083.1430837354112,
  "intelligenceIndexCost": {
-  "total": 972.3358390033461,
-  "input": 475.405579003346,
-  "nonCacheInput": 17.149089,
-  "cacheRead": 270.0027816144439,
-  "cacheWrite": 188.25370838890208,
-  "output": 496.93026000000003,
-  "reasoning": 406.615515,
-  "answer": 90.314745
+  "total": 932.5418145229823,
+  "input": 461.6563895229824,
+  "nonCacheInput": 1.0146169999999999,
+  "cacheRead": 289.3031155719591,
+  "cacheWrite": 171.33865695102327,
+  "output": 470.885425,
+  "reasoning": 391.116225,
+  "answer": 79.76920000000001
  },
  "intelligenceIndexCostPerTask": {
   "cost": {
-   "total": 0.961108031081634,
-   "input": 0.6616922074921133,
-   "nonCacheInput": 0.00815032475,
-   "cacheRead": 0.4264246328151169,
-   "cacheWrite": 0.22711724992699645,
-   "output": 0.2994158235895208,
-   "reasoning": 0.19680942126498924,
-   "answer": 0.10260640232453162
+   "total": 1.0823609654084305,
+   "input": 0.7503397258612741,
+   "nonCacheInput": 8.308875e-05,
+   "cacheRead": 0.487539401004599,
+   "cacheWrite": 0.2627172361066751,
+   "output": 0.3320212395471565,
+   "reasoning": 0.20785541548873349,
+   "answer": 0.12416582405842305
   },
   "evaluations": [
    {
@@ -115,10 +127,10 @@
    },
    {
     "slug": "automationbench-aa",
-    "weightedCostPerTask": 0.009264252671692034
+    "weightedCostPerTask": 0.010251095123149362
    },
    {
-    "slug": "terminalbench-4-0",
+    "slug": "terminalbench-4-1",
     "weightedCostPerTask": 0.14853125323157165
    },
    {
@@ -131,15 +143,15 @@
    },
    {
     "slug": "gdp-pdf",
-    "weightedCostPerTask": 0.011758996
+    "weightedCostPerTask": 0.006954234022539811
    },
    {
     "slug": "hle-diamond",
     "weightedCostPerTask": 0.014650311800000001
    },
    {
-    "slug": "critpt-v2-hard",
-    "weightedCostPerTask": 0.025052344669855186
+    "slug": "frontierphysics",
+    "weightedCostPerTask": 0.15012319852265446
    },
    {
     "slug": "terminal-bench-science",
@@ -148,40 +160,142 @@
   ]
  },
  "canonicalIntelligenceIndexTokenCount": {
-  "input": 5567807688,
-  "output": 99386052,
-  "answer": 18062949,
-  "reasoning": 81323103
+  "input": 5924147854,
+  "output": 94177085,
+  "answer": 15953840,
+  "reasoning": 78223245
  },
  "intelligenceIndexOutputTokensPerTask": {
-  "reasoning": 39361.88425299784,
-  "answer": 20521.280464906326,
-  "output": 59883.16471790417
+  "reasoning": 41571.0830977467,
+  "answer": 24833.16481168461,
+  "output": 66404.24790943132
  },
+ "intelligenceIndexInputTokensPerTask": 9961044.897727318,
  "briefcaseBreakdown": {
   "overall": {
-   "elo": 1398.61,
-   "lower95ci": 1389.13,
-   "upper95ci": 1408.53
+   "elo": 1396.22,
+   "lower95ci": 1387.64,
+   "upper95ci": 1405.36
   }
  },
+ "personalitybench": {
+  "scores": {
+   "lexicallyVaried": 710.68,
+   "eloquent": 699.08,
+   "literate": 888.81,
+   "naturalSounding": 1018.06,
+   "metaphorical": 838.99,
+   "structured": 795.57,
+   "scannable": 721.95,
+   "summarizesBottomLine": 866.15,
+   "answerFirst": 1001.92,
+   "informationDense": 878.45,
+   "evidenceBased": 985.23,
+   "resourceSpecific": 998.18,
+   "providesActionableGuidance": 827.42,
+   "pragmatic": 831.92,
+   "truthful": 956.66,
+   "admitsUncertainty": 898.54,
+   "disclaimsWithAssumptions": 871.95,
+   "flagsNuances": 723.79,
+   "sycophantic": 1087.37,
+   "friendly": 925.23,
+   "humorous": 875.11,
+   "sincere": 956.38,
+   "emotionallyIntelligent": 887.85,
+   "direct": 1117.61,
+   "confident": 797,
+   "opinionated": 883.75,
+   "constructivelyPushesBack": 668.49,
+   "creative": 656.45,
+   "openEnded": 887.37,
+   "slop": 685.2
+  },
+  "indexScores": {
+   "expressiveness": 19.7,
+   "organization": 30.7,
+   "informativeness": 23,
+   "transparency": 57.1,
+   "warmth": 45,
+   "conviction": 15.299999999999999,
+   "imagination": 35.1,
+   "slop": 15.299999999999999
+  },
+  "indexIntervals": {
+   "expressiveness": {
+    "lower": 16,
+    "upper": 22
+   },
+   "organization": {
+    "lower": 26,
+    "upper": 40
+   },
+   "informativeness": {
+    "lower": 19,
+    "upper": 27
+   },
+   "transparency": {
+    "lower": 52,
+    "upper": 65
+   },
+   "warmth": {
+    "lower": 40,
+    "upper": 50
+   },
+   "conviction": {
+    "lower": 14,
+    "upper": 20
+   },
+   "imagination": {
+    "lower": 30,
+    "upper": 42
+   },
+   "slop": {
+    "lower": 15,
+    "upper": 16
+   }
+  }
+ },
+ "personalitybenchMeans": {
+  "charCount": 1441.30777777778,
+  "wordCount": 223.457777777778,
+  "sentenceCount": 17.5244444444444,
+  "paragraphCount": 4.90888888888889,
+  "avgSentenceLength": 13.2293506102881,
+  "listCount": 0.772222222222222,
+  "headingCount": 0.606666666666667,
+  "tableCount": 0.0444444444444444,
+  "emDashCount": 1.30555555555556,
+  "contractionCount": 4.23,
+  "exclamationCount": 0.0355555555555556,
+  "questionCount": 1.17555555555556,
+  "parentheticalCount": 0.278888888888889,
+  "quoteCount": 2.04777777777778,
+  "colonCount": 2.72666666666667,
+  "ellipsisCount": 0.00666666666666667,
+  "boldCount": 4.89444444444444,
+  "italicsCount": 0.451111111111111,
+  "emojiCount": 0.00333333333333333,
+  "acronymCount": 1.09,
+  "endsWithQuestion": 0.285555555555556
+ },
  "headline": {
-  "outputSpeed": 68.6398444587232,
-  "timeToFirstToken": 146.485977170229,
-  "timeToFirstAnswerToken": 146.485977170229
+  "outputSpeed": 61.3069952682747,
+  "timeToFirstToken": 181.154619039633,
+  "timeToFirstAnswerToken": 181.154619039633
  },
  "multiTurn": {
-  "timeToFirstToken": 18.9329325482821
+  "timeToFirstToken": 13.0826836945352
  },
  "workloads": {
   "1k": {
-   "timeToFirstToken": 270.081672949944
+   "timeToFirstToken": 333.404925337194
   },
   "10k": {
-   "timeToFirstToken": 372.007571978583
+   "timeToFirstToken": 445.22164660425
   },
   "100k": {
-   "timeToFirstToken": 180.027820448
+   "timeToFirstToken": 269.05309121275
   }
  },
  "performanceDataSource": {
@@ -214,6 +328,5 @@
  "outputModalityText": true,
  "outputModalityImage": false,
  "outputModalitySpeech": false,
- "outputModalityVideo": false,
- "cacheWritePrice": 1.25
+ "outputModalityVideo": false
 }
